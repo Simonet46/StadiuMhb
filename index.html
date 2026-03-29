@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stadium Montpellier — The Future of Matchday</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;700&display=swap');
+  :root {
+    --rouge:#c0172b; --rouge-deep:#8b0f1e;
+    --rouge-glow:rgba(192,23,43,0.4); --rouge-subtle:rgba(192,23,43,0.08);
+    --black:#050508; --dark:#0d0d12; --dark2:#13131a;
+    --border-subtle:rgba(255,255,255,0.06); --border:rgba(192,23,43,0.2);
+    --white:#f0f0f5; --grey:#6b6b7d;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Inter',sans-serif;background:var(--black);color:var(--white);overflow-x:hidden;}
+  body::before{content:'';position:fixed;inset:0;
+    background-image:linear-gradient(rgba(192,23,43,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(192,23,43,0.04) 1px,transparent 1px);
+    background-size:60px 60px;pointer-events:none;z-index:0;}
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:20px 60px;display:flex;justify-content:space-between;align-items:center;background:rgba(5,5,8,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border-subtle);}
+  .nav-logo{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;}
+  .nav-logo span{color:var(--rouge);}
+  .nav-links{display:flex;gap:40px;list-style:none;}
+  .nav-links a{color:var(--grey);text-decoration:none;font-size:13px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;transition:color 0.2s;}
+  .nav-links a:hover{color:var(--white);}
+  .nav-cta{background:var(--rouge)!important;color:white!important;padding:10px 24px;border-radius:4px;}
+  .hero{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:120px 60px 0;overflow:hidden;}
+  .hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 100%,rgba(192,23,43,0.18) 0%,transparent 70%),radial-gradient(ellipse 40% 40% at 80% 20%,rgba(192,23,43,0.08) 0%,transparent 60%);}
+  .hero-content{position:relative;z-index:2;text-align:center;max-width:900px;}
+  .hero-badge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);background:var(--rouge-subtle);padding:8px 20px;border-radius:100px;font-size:11px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:var(--rouge);margin-bottom:40px;}
+  .hero-badge::before{content:'';width:6px;height:6px;background:var(--rouge);border-radius:50%;animation:pulse 2s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.5;transform:scale(1.3);}}
+  .hero h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(52px,8vw,96px);font-weight:700;line-height:0.95;letter-spacing:-0.02em;margin-bottom:12px;}
+  .hero h1 em{font-style:normal;color:var(--rouge);}
+  .hero-location{font-size:13px;font-weight:600;letter-spacing:0.3em;text-transform:uppercase;color:var(--grey);margin-bottom:28px;}
+  .hero-tagline{font-size:clamp(16px,2vw,20px);font-weight:300;color:rgba(240,240,245,0.65);line-height:1.6;max-width:600px;margin:0 auto 48px;}
+  .hero-actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+  .btn-primary{background:var(--rouge);color:white;padding:16px 40px;border-radius:4px;font-size:14px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;text-decoration:none;border:none;cursor:pointer;transition:all 0.2s;}
+  .btn-primary:hover{background:var(--rouge-deep);transform:translateY(-1px);box-shadow:0 8px 30px var(--rouge-glow);}
+  .btn-secondary{background:transparent;color:var(--white);padding:15px 40px;border-radius:4px;font-size:14px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;text-decoration:none;border:1px solid var(--border-subtle);cursor:pointer;transition:all 0.2s;}
+  .btn-secondary:hover{border-color:var(--rouge);color:var(--rouge);}
+  .hero-stats{display:flex;justify-content:center;margin-top:80px;width:100%;border-top:1px solid var(--border-subtle);border-bottom:1px solid var(--border-subtle);position:relative;z-index:2;}
+  .hero-stat{flex:1;max-width:220px;padding:32px 20px;text-align:center;border-right:1px solid var(--border-subtle);}
+  .hero-stat:last-child{border-right:none;}
+  .stat-num{font-family:'Space Grotesk',sans-serif;font-size:36px;font-weight:700;color:var(--rouge);display:block;line-height:1;margin-bottom:6px;}
+  .stat-label{font-size:11px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--grey);}
+  .wrap{max-width:1200px;margin:0 auto;padding:120px 60px;}
+  .section-tag{font-size:11px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--rouge);margin-bottom:20px;display:flex;align-items:center;gap:12px;}
+  .section-tag::before{content:'';display:block;width:24px;height:1px;background:var(--rouge);}
+  h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(36px,5vw,56px);font-weight:700;line-height:1.05;letter-spacing:-0.02em;margin-bottom:24px;}
+  h2 span{color:var(--rouge);}
+  .section-sub{font-size:18px;font-weight:300;color:rgba(240,240,245,0.6);max-width:540px;line-height:1.7;margin-bottom:64px;}
+  .divider{border:none;border-top:1px solid var(--border-subtle);margin:0;}
+  .problem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border-subtle);border:1px solid var(--border-subtle);border-radius:8px;overflow:hidden;}
+  .problem-card{background:var(--dark);padding:48px 40px;}
+  .problem-icon{font-size:32px;margin-bottom:20px;display:block;}
+  .problem-card h3{font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:600;margin-bottom:12px;}
+  .problem-card p{font-size:14px;line-height:1.7;color:var(--grey);}
+  .layer{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;margin-bottom:100px;}
+  .layer:last-child{margin-bottom:0;}
+  .layer.rev .lv{order:-1;}
+  .layer-num{font-family:'Space Grotesk',sans-serif;font-size:80px;font-weight:700;color:rgba(192,23,43,0.12);line-height:1;margin-bottom:-20px;}
+  .layer-tag{font-size:11px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--rouge);margin-bottom:16px;}
+  .layer h3{font-family:'Space Grotesk',sans-serif;font-size:36px;font-weight:700;line-height:1.1;margin-bottom:20px;}
+  .layer p{font-size:16px;line-height:1.8;color:rgba(240,240,245,0.6);margin-bottom:32px;}
+  .lv{background:var(--dark2);border:1px solid var(--border-subtle);border-radius:8px;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+  .lv::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,var(--rouge-subtle),transparent 70%);}
+  .lv-icon{font-size:72px;position:relative;z-index:1;}
+  .seat-section{background:var(--dark2);border-top:1px solid var(--border-subtle);border-bottom:1px solid var(--border-subtle);padding:120px 60px;}
+  .seat-inner{max-width:1200px;margin:0 auto;}
+  .seat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border-subtle);border:1px solid var(--border-subtle);border-radius:8px;overflow:hidden;margin-top:64px;}
+  .seat-card{background:var(--dark);padding:40px 32px;}
+  .seat-num{font-size:11px;font-weight:700;letter-spacing:0.15em;color:var(--rouge);margin-bottom:16px;}
+  .seat-card h4{font-size:18px;font-weight:600;margin-bottom:10px;}
+  .seat-card p{font-size:13px;line-height:1.7;color:var(--grey);}
+  .econ-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:64px;}
+  .econ-card{background:var(--dark2);border:1px solid var(--border-subtle);border-radius:8px;padding:40px;position:relative;overflow:hidden;transition:border-color 0.2s;}
+  .econ-card:hover{border-color:var(--rouge);}
+  .econ-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--rouge),transparent);}
+  .econ-num{font-family:'Space Grotesk',sans-serif;font-size:52px;font-weight:700;color:var(--rouge);line-height:1;margin-bottom:8px;}
+  .econ-card h4{font-size:16px;font-weight:600;margin-bottom:10px;}
+  .econ-card p{font-size:13px;line-height:1.7;color:var(--grey);}
+  .director{display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:center;max-width:1200px;margin:0 auto;padding:120px 60px;border-top:1px solid var(--border-subtle);}
+  .director p{font-size:16px;line-height:1.8;color:rgba(240,240,245,0.6);margin-bottom:18px;}
+  .tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px;}
+  .tag{border:1px solid var(--border);background:var(--rouge-subtle);padding:8px 18px;border-radius:100px;font-size:12px;font-weight:500;color:rgba(240,240,245,0.7);}
+  .dir-visual{background:var(--dark2);border:1px solid var(--border-subtle);border-radius:8px;aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;}
+  .dir-mono{font-family:'Space Grotesk',sans-serif;font-size:96px;font-weight:700;color:rgba(192,23,43,0.25);letter-spacing:-0.05em;}
+  .cta{text-align:center;padding:120px 60px;background:linear-gradient(180deg,transparent,rgba(192,23,43,0.06) 50%,transparent);border-top:1px solid var(--border-subtle);border-bottom:1px solid var(--border-subtle);}
+  .cta-inner{max-width:700px;margin:0 auto;}
+  .cta-inner p{font-size:18px;color:rgba(240,240,245,0.6);margin-bottom:48px;line-height:1.7;}
+  .cta .section-tag{justify-content:center;}
+  footer{padding:60px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border-subtle);max-width:1200px;margin:0 auto;}
+  .footer-logo{font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;}
+  .footer-logo span{color:var(--rouge);}
+  footer p{font-size:13px;color:var(--grey);}
+  @media(max-width:900px){
+    nav{padding:16px 24px;} .nav-links{display:none;} .wrap{padding:80px 24px;}
+    .hero{padding:100px 24px 0;} .hero h1{font-size:48px;}
+    .problem-grid,.econ-grid{grid-template-columns:1fr;} .seat-grid{grid-template-columns:1fr 1fr;}
+    .layer{grid-template-columns:1fr;gap:40px;} .layer.rev .lv{order:0;}
+    .director{grid-template-columns:1fr;gap:48px;padding:80px 24px;}
+    .hero-stats{flex-wrap:wrap;} .hero-stat{min-width:140px;}
+    footer{flex-direction:column;gap:20px;text-align:center;padding:40px 24px;}
+    .seat-section{padding:80px 24px;} .cta{padding:80px 24px;}
+  }
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-logo">Stadium <span>Montpellier</span></div>
+  <ul class="nav-links">
+    <li><a href="#vision">Vision</a></li>
+    <li><a href="#layers">Innovation</a></li>
+    <li><a href="#economics">Économie</a></li>
+    <li><a href="#director">Direction</a></li>
+    <li><a href="#contact" class="nav-cta">Investir</a></li>
+  </ul>
+</nav>
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Opportunité Investisseur · 2025</div>
+    <div class="hero-location">Montpellier · France</div>
+    <h1>Le Stade<br>du <em>Futur</em></h1>
+    <p class="hero-tagline">Une nouvelle ère pour l'expérience matchday — immersive, connectée, économiquement transformatrice.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Demander le Pitch Deck</a>
+      <a href="#vision" class="btn-secondary">Découvrir la Vision</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat"><span class="stat-num">4×</span><span class="stat-label">Couches Innovation</span></div>
+    <div class="hero-stat"><span class="stat-num">+40%</span><span class="stat-label">Dépense / Fan</span></div>
+    <div class="hero-stat"><span class="stat-num">0</span><span class="stat-label">File d'Attente</span></div>
+    <div class="hero-stat"><span class="stat-num">100%</span><span class="stat-label">Connecté au Siège</span></div>
+  </div>
+</div>
+<hr class="divider">
+<div class="wrap" id="vision">
+  <div class="section-tag">Le Problème</div>
+  <h2>Le Matchday d'aujourd'hui<br>est <span>cassé</span></h2>
+  <p class="section-sub">Les fans perdent les moments clés. Les clubs perdent des revenus. L'expérience n'a pas évolué depuis 30 ans.</p>
+  <div class="problem-grid">
+    <div class="problem-card"><span class="problem-icon">🚶</span><h3>Absence aux moments clés</h3><p>Les fans quittent leur siège et ratent des buts. L'engagement chute, la fidélité aussi.</p></div>
+    <div class="problem-card"><span class="problem-icon">⏳</span><h3>Files d'attente interminables</h3><p>20 à 30 minutes de queue en mi-temps. Des revenus bloqués par la capacité physique.</p></div>
+    <div class="problem-card"><span class="problem-icon">📵</span><h3>Zéro interaction fan</h3><p>Les spectateurs sont passifs. Aucun engagement digital. Aucune data. Aucune personnalisation.</p></div>
+  </div>
+</div>
+<hr class="divider">
+<div class="wrap" id="layers">
+  <div class="section-tag">Notre Solution</div>
+  <h2>4 Couches<br>d'<span>Innovation</span></h2>
+  <p class="section-sub">Un système intégré qui transforme chaque moment de la journée match en expérience et en revenu.</p>
+  <div class="layer">
+    <div><div class="layer-num">01</div><div class="layer-tag">Pre-Game</div><h3>Expérience Pré-Match Immersive</h3><p>Arrivée scénographiée, atmosphère curatée, entertainment brandé avant le coup d'envoi. Le stade devient une destination dès 2h avant le match.</p></div>
+    <div class="lv"><span class="lv-icon">🏟️</span></div>
+  </div>
+  <div class="layer rev">
+    <div><div class="layer-num">02</div><div class="layer-tag">In-Game</div><h3>Moments In-Game Dynamiques</h3><p>Statistiques en temps réel, contenu dynamique sur écrans et devices. L'expérience devient interactive et mémorable.</p></div>
+    <div class="lv"><span class="lv-icon">📊</span></div>
+  </div>
+  <div class="layer">
+    <div><div class="layer-num">03</div><div class="layer-tag">Fan Participation</div><h3>Participation Interactive des Fans</h3><p>Votes, chants collectifs, défis en temps réel. Les fans deviennent co-créateurs de l'ambiance.</p></div>
+    <div class="lv"><span class="lv-icon">🎤</span></div>
+  </div>
+  <div class="layer rev">
+    <div><div class="layer-num">04</div><div class="layer-tag">Seat Commerce</div><h3>Commande Intégrée au Siège</h3><p>Commander et payer directement depuis son siège. La cuisine reçoit des alertes en temps réel avec le numéro de siège. Zéro file. Livraison garantie.</p></div>
+    <div class="lv"><span class="lv-icon">📱</span></div>
+  </div>
+</div>
+<div class="seat-section">
+  <div class="seat-inner">
+    <div class="section-tag">Deep Dive · Layer 4</div>
+    <h2>Le Système de Commande<br>au <span>Siège</span></h2>
+    <p class="section-sub">Du tap à la livraison — un flux entièrement automatisé, sans friction.</p>
+    <div class="seat-grid">
+      <div class="seat-card"><div class="seat-num">01 / COMMANDE</div><h4>Le Fan Commande</h4><p>Via l'app ou l'écran du siège. Menu personnalisé selon les préférences et l'historique.</p></div>
+      <div class="seat-card"><div class="seat-num">02 / PAIEMENT</div><h4>Paiement en 3 sec</h4><p>Carte, Apple Pay, Google Pay. Transaction instantanée. Zéro cash.</p></div>
+      <div class="seat-card"><div class="seat-num">03 / ALERTE</div><h4>Cuisine Alertée</h4><p>Alerte temps réel : qui, quoi, siège exact, heure cible. Priorités automatiques.</p></div>
+      <div class="seat-card"><div class="seat-num">04 / LIVRAISON</div><h4>Livraison au Siège</h4><p>Staff guidé par position. Confirmation à la livraison. Le fan ne quitte jamais son siège.</p></div>
+    </div>
+  </div>
+</div>
+<hr class="divider">
+<div class="wrap" id="economics">
+  <div class="section-tag">L'Économie</div>
+  <h2>Transformer la<br><span>Matchday Economics</span></h2>
+  <p class="section-sub">Chaque innovation est conçue pour multiplier les revenus et la fidélité sur le long terme.</p>
+  <div class="econ-grid">
+    <div class="econ-card"><div class="econ-num">+40%</div><h4>Dépense par Fan</h4><p>L'élimination des files libère la dépense impulsive. Les fans commandent plus sans friction.</p></div>
+    <div class="econ-card"><div class="econ-num">3×</div><h4>Vitesse de Service</h4><p>Les commandes pré-enregistrées permettent une préparation proactive. Staff plus efficace.</p></div>
+    <div class="econ-card"><div class="econ-num">2×</div><h4>Fidélité Fan</h4><p>Les fans engagés digitalement renouvellent leur abonnement deux fois plus souvent.</p></div>
+    <div class="econ-card"><div class="econ-num">100%</div><h4>Data Captée</h4><p>Comportement, préférences, fréquence. Un actif stratégique à long terme.</p></div>
+    <div class="econ-card"><div class="econ-num">0</div><h4>Revenus Perdus</h4><p>Plus de fans qui partent en mi-temps. Chaque euro potentiel capturé.</p></div>
+    <div class="econ-card"><div class="econ-num">∞</div><h4>Scalabilité</h4><p>Tout stade, tout sport, tout pays. Montpellier est le pilote d'un modèle global.</p></div>
+  </div>
+</div>
+<div class="director" id="director">
+  <div>
+    <div class="section-tag">Direction Créative</div>
+    <h2>Diego<br><span>Simonet</span></h2>
+    <p>Joueur professionnel de handball au Montpellier HB et entrepreneur international, Diego Simonet porte une vision unique : transformer la culture sportive en expérience vivante.</p>
+    <p>Fondateur de DS Connect SAS et de iDisko, il apporte une expertise rare en product design, engagement digital, et business development.</p>
+    <p>Il connaît ce que ressent un athlète. Il sait ce que veut un fan. Et il sait comment construire les systèmes qui connectent les deux.</p>
+    <div class="tags">
+      <span class="tag">Joueur Pro · Montpellier HB</span>
+      <span class="tag">Fondateur · DS Connect SAS</span>
+      <span class="tag">Product & Tech</span>
+      <span class="tag">Fundraising</span>
+      <span class="tag">Vision Internationale</span>
+    </div>
+  </div>
+  <div class="dir-visual"><div class="dir-mono">DS</div></div>
+</div>
+<div class="cta" id="contact">
+  <div class="cta-inner">
+    <div class="section-tag">Prochaine Étape</div>
+    <h2>Rejoignez<br><span>l'Avenir du Stade</span></h2>
+    <p>Nous sélectionnons nos partenaires investisseurs pour le programme pilote à Montpellier. Contactez-nous pour recevoir le pitch deck complet.</p>
+    <div class="hero-actions">
+      <a href="mailto:diegosimonet1989@gmail.com" class="btn-primary">Demander le Pitch Deck</a>
+      <a href="mailto:diegosimonet1989@gmail.com" class="btn-secondary">Prendre Contact</a>
+    </div>
+  </div>
+</div>
+<footer>
+  <div class="footer-logo">Stadium <span>Montpellier</span></div>
+  <p>© 2025 DS Connect SAS · Diego Simonet</p>
+  <p style="color:#c0172b;font-size:12px;font-weight:500;letter-spacing:0.1em">WHERE INNOVATION MEETS THE GAME</p>
+</footer>
+</body>
+</html>
