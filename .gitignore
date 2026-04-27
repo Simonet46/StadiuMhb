@@ -1,0 +1,9 @@
+.DS_Store
+*.log
+
+# Original working assets kept locally; production assets live in /assets.
+/ChatGPT Image *.png
+/Estadop MHB sphere.mov
+/Subiendo escaleras estadio.mp4
+/estadio VIPS LOUNGES.mp4
+/estadio entrando.mp4
