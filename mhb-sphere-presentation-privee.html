@@ -1,0 +1,1067 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="MHB Sphere, dossier CEO pour convaincre les entreprises privées de Montpellier, d'Occitanie et de France de devenir partenaires fondateurs d'une nouvelle arena premium."
+    />
+    <title>MHB Sphere | Dossier CEO Partenaires Fondateurs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #05070c;
+        --surface: #08111f;
+        --panel: rgba(9, 19, 34, 0.88);
+        --panel-soft: rgba(255, 255, 255, 0.07);
+        --ink: #f7fbff;
+        --muted: #aebdca;
+        --line: rgba(255, 255, 255, 0.16);
+        --blue: #1d7dff;
+        --red: #e31b2f;
+        --green: #62e7c0;
+        --gold: #ffd166;
+        --max: 1220px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at 20% 8%, rgba(29, 125, 255, 0.18), transparent 34rem),
+          linear-gradient(180deg, #05070c 0%, #07101d 44%, #05070c 100%);
+        font-family: Manrope, "Segoe UI", sans-serif;
+        overflow-x: hidden;
+      }
+
+      img,
+      video,
+      svg {
+        display: block;
+        max-width: 100%;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .topbar {
+        position: fixed;
+        inset: 0 0 auto;
+        z-index: 50;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.9rem clamp(1rem, 3vw, 2.6rem);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(5, 7, 12, 0.78);
+        backdrop-filter: blur(18px);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-weight: 900;
+      }
+
+      .brand img {
+        width: auto;
+        max-width: 116px;
+        max-height: 40px;
+      }
+
+      .nav {
+        display: flex;
+        gap: clamp(0.7rem, 2vw, 1.55rem);
+        color: rgba(247, 251, 255, 0.68);
+        font-size: 0.83rem;
+        font-weight: 800;
+      }
+
+      .deck-label {
+        color: rgba(247, 251, 255, 0.5);
+        font-size: 0.78rem;
+        font-weight: 900;
+        text-transform: uppercase;
+      }
+
+      .slide {
+        width: min(var(--max), calc(100% - 2rem));
+        min-height: 100vh;
+        margin: 0 auto;
+        padding: clamp(6.5rem, 10vh, 8rem) 0 clamp(3rem, 7vh, 5rem);
+        display: grid;
+        align-items: center;
+        scroll-margin-top: 4.8rem;
+      }
+
+      .hero {
+        position: relative;
+        width: 100%;
+        isolation: isolate;
+        overflow: hidden;
+      }
+
+      .hero-media {
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+        background: url("assets/render-hero.jpg") center / cover no-repeat #03060c;
+      }
+
+      .hero-media img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .hero-media img {
+        opacity: 0.88;
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background:
+          linear-gradient(90deg, rgba(5, 7, 12, 0.96) 0%, rgba(5, 7, 12, 0.76) 40%, rgba(5, 7, 12, 0.18) 100%),
+          linear-gradient(180deg, rgba(5, 7, 12, 0.22), #05070c 96%);
+      }
+
+      .hero-inner {
+        width: min(var(--max), calc(100% - 2rem));
+        margin: 0 auto;
+        padding-top: clamp(6.8rem, 12vh, 9rem);
+      }
+
+      .eyebrow {
+        margin: 0 0 1rem;
+        color: #cce7ff;
+        font-size: 0.76rem;
+        font-weight: 900;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        text-wrap: pretty;
+      }
+
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+        letter-spacing: -0.055em;
+      }
+
+      h1 {
+        max-width: 1050px;
+        font-size: clamp(3.1rem, 7.5vw, 8rem);
+        line-height: 0.88;
+      }
+
+      h2 {
+        max-width: 980px;
+        font-size: clamp(2.25rem, 5.2vw, 5.65rem);
+        line-height: 0.94;
+      }
+
+      h3 {
+        font-size: 1.22rem;
+        line-height: 1.16;
+      }
+
+      p {
+        color: rgba(247, 251, 255, 0.72);
+        line-height: 1.72;
+      }
+
+      .lead {
+        max-width: 780px;
+        margin: 1.25rem 0 0;
+        color: rgba(247, 251, 255, 0.86);
+        font-size: clamp(1.06rem, 2vw, 1.42rem);
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.85rem;
+        margin-top: 1.8rem;
+      }
+
+      .button {
+        display: inline-flex;
+        min-height: 50px;
+        align-items: center;
+        justify-content: center;
+        padding: 0 1.1rem;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--ink);
+        color: var(--bg);
+        font-weight: 900;
+      }
+
+      .button.secondary {
+        background: rgba(255, 255, 255, 0.08);
+        color: var(--ink);
+      }
+
+      .kpi-strip {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 1px;
+        max-width: 1120px;
+        margin-top: clamp(2rem, 5vw, 3.4rem);
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--line);
+      }
+
+      .kpi-strip article,
+      .card,
+      .table-row,
+      .memo,
+      .visual-box,
+      .package,
+      .timeline article {
+        background: var(--panel);
+      }
+
+      .kpi-strip article {
+        padding: 1rem;
+      }
+
+      .kpi-strip strong {
+        display: block;
+        color: var(--ink);
+        font-size: clamp(1.35rem, 2.8vw, 2.6rem);
+        line-height: 1;
+        letter-spacing: -0.06em;
+      }
+
+      .kpi-strip span,
+      .caption,
+      .small {
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+
+      .two-col {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(360px, 0.82fr);
+        gap: clamp(1.4rem, 4vw, 3.2rem);
+        align-items: center;
+      }
+
+      .cards,
+      .packages,
+      .target-grid {
+        display: grid;
+        gap: 1rem;
+        margin-top: 2rem;
+      }
+
+      .cards {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .cards.three,
+      .packages {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .cards.two {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .card,
+      .memo,
+      .visual-box,
+      .package,
+      .timeline article {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        box-shadow: 0 26px 80px rgba(0, 0, 0, 0.3);
+      }
+
+      .card,
+      .package,
+      .timeline article {
+        min-height: 218px;
+        padding: 1.25rem;
+      }
+
+      .card .tag,
+      .package .tag,
+      .memo .tag,
+      .table-head,
+      .target-sector {
+        color: #cce7ff;
+        font-size: 0.73rem;
+        font-weight: 900;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .card h3,
+      .package h3 {
+        margin-top: 0.75rem;
+      }
+
+      .card p,
+      .package p {
+        margin-bottom: 0;
+      }
+
+      .memo {
+        padding: clamp(1.35rem, 4vw, 2rem);
+        background:
+          linear-gradient(145deg, rgba(29, 125, 255, 0.18), rgba(227, 27, 47, 0.12)),
+          var(--panel);
+      }
+
+      .memo strong {
+        display: block;
+        margin-top: 0.8rem;
+        font-size: clamp(1.55rem, 3.2vw, 3rem);
+        line-height: 1.08;
+        letter-spacing: -0.055em;
+      }
+
+      .visual-box {
+        overflow: hidden;
+      }
+
+      .visual-box img,
+      .visual-box video {
+        width: 100%;
+        height: 460px;
+        object-fit: cover;
+      }
+
+      .film {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(320px, 0.42fr);
+        gap: 1px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--line);
+        box-shadow: 0 30px 90px rgba(0, 0, 0, 0.36);
+      }
+
+      .film video {
+        width: 100%;
+        height: min(72vh, 680px);
+        object-fit: cover;
+        background: #03060c;
+      }
+
+      .film .film-copy {
+        padding: clamp(1.25rem, 3vw, 2rem);
+        background: var(--panel);
+      }
+
+      .visual-pad {
+        padding: 1.1rem 1.2rem;
+      }
+
+      .table {
+        display: grid;
+        gap: 1px;
+        margin-top: 2rem;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--line);
+      }
+
+      .table-row {
+        display: grid;
+        grid-template-columns: minmax(150px, 0.75fr) minmax(300px, 1.6fr) minmax(120px, 0.45fr);
+        gap: 1rem;
+        align-items: center;
+        min-height: 74px;
+        padding: 1rem 1.15rem;
+      }
+
+      .table-row strong {
+        justify-self: end;
+        color: #cce7ff;
+        font-size: 1.15rem;
+        white-space: nowrap;
+      }
+
+      .table-row.total {
+        background:
+          linear-gradient(90deg, rgba(29, 125, 255, 0.26), rgba(227, 27, 47, 0.16)),
+          var(--panel);
+      }
+
+      .target-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+
+      .target {
+        min-height: 150px;
+        padding: 1rem;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: rgba(5, 7, 12, 0.58);
+      }
+
+      .target h3 {
+        margin-top: 0.55rem;
+        font-size: 1.02rem;
+      }
+
+      .target p {
+        margin: 0.65rem 0 0;
+        font-size: 0.88rem;
+        line-height: 1.55;
+      }
+
+      .arena-svg {
+        padding: 1rem;
+        background:
+          linear-gradient(135deg, rgba(29, 125, 255, 0.14), rgba(98, 231, 192, 0.08)),
+          var(--panel);
+      }
+
+      .scenario {
+        border-left: 4px solid var(--line);
+      }
+
+      .scenario.featured {
+        border-left-color: var(--green);
+        background:
+          linear-gradient(145deg, rgba(98, 231, 192, 0.16), rgba(29, 125, 255, 0.12)),
+          var(--panel);
+      }
+
+      .timeline {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1rem;
+        margin-top: 2rem;
+      }
+
+      .timeline strong {
+        color: var(--gold);
+      }
+
+      .sources {
+        width: min(var(--max), calc(100% - 2rem));
+        margin: 0 auto;
+        padding: 2rem 0 3rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        color: rgba(247, 251, 255, 0.56);
+        font-size: 0.84rem;
+        line-height: 1.65;
+      }
+
+      .sources a {
+        color: #cce7ff;
+      }
+
+      @media (max-width: 980px) {
+        .nav {
+          display: none;
+        }
+
+        .two-col {
+          grid-template-columns: 1fr;
+        }
+
+        .film {
+          grid-template-columns: 1fr;
+        }
+
+        .cards,
+        .cards.three,
+        .cards.two,
+        .packages,
+        .target-grid,
+        .kpi-strip,
+        .timeline {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .visual-box img,
+        .visual-box video {
+          height: auto;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .deck-label {
+          display: none;
+        }
+
+        .slide {
+          width: min(100% - 1rem, var(--max));
+          padding-top: 5.8rem;
+        }
+
+        .cards,
+        .cards.three,
+        .cards.two,
+        .packages,
+        .target-grid,
+        .kpi-strip,
+        .timeline {
+          grid-template-columns: 1fr;
+        }
+
+        .table-row,
+        .table-head {
+          grid-template-columns: 1fr;
+        }
+
+        .table-row strong {
+          justify-self: start;
+        }
+
+        .button {
+          width: 100%;
+        }
+      }
+
+      @media print {
+        @page {
+          size: landscape;
+          margin: 0;
+        }
+
+        .topbar,
+        .actions {
+          display: none;
+        }
+
+        .slide {
+          width: 100%;
+          min-height: 100vh;
+          padding: 5vh 5vw;
+          page-break-after: always;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar" aria-label="Navigation">
+      <a class="brand" href="#top">
+        <img src="assets/logo-header-etoiles.png" alt="Montpellier Handball" />
+        <span>MHB Sphere</span>
+      </a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#ceo">Mémo CEO</a>
+        <a href="#marche">Marché</a>
+        <a href="#offre">Offre privée</a>
+        <a href="#financement">Financement</a>
+        <a href="#closing">Closing</a>
+      </nav>
+      <span class="deck-label">Dossier partenaires fondateurs</span>
+    </header>
+
+    <main id="top">
+      <section class="slide hero" aria-labelledby="hero-title">
+        <div class="hero-media" aria-hidden="true">
+          <img src="assets/render-hero.jpg" alt="" />
+        </div>
+        <div class="hero-inner">
+          <p class="eyebrow">Montpellier · Occitanie · France</p>
+          <h1 id="hero-title">MHB Sphere : construire l'actif business premium du handball français.</h1>
+          <p class="lead">
+            Je ne viens pas demander un sponsoring classique. Je viens ouvrir une table de partenaires fondateurs :
+            naming, loges, LED, hospitalité, énergie, tech, santé, contenus et exploitation toute l'année.
+          </p>
+          <div class="actions">
+            <a class="button" href="#ceo">Lire le mémo CEO</a>
+            <a class="button secondary" href="#offre">Voir l'offre privée</a>
+          </div>
+          <div class="kpi-strip" aria-label="Indicateurs de décision">
+            <article><strong>6 600</strong><span>places compactes</span></article>
+            <article><strong>54 M€</strong><span>CAPEX base à sécuriser</span></article>
+            <article><strong>13,4 M€</strong><span>revenus annuels base</span></article>
+            <article><strong>3,3 M€</strong><span>EBITDA stabilisé</span></article>
+            <article><strong>170</strong><span>sociétés dans le Business Club MHB</span></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" id="film">
+        <div>
+          <p class="eyebrow">Film d'ouverture</p>
+          <h2>Commencer chaque rendez-vous par l'émotion, puis vendre le modèle économique.</h2>
+          <p class="lead">
+            La vidéo doit être utilisée comme un teaser CEO : 60 à 90 secondes pour faire comprendre l'ambition,
+            puis basculer immédiatement vers les actifs commerciaux que les entreprises peuvent acheter.
+          </p>
+          <div class="film">
+            <video controls playsinline preload="metadata" poster="assets/render-hero.jpg">
+              <source src="assets/hero-entrance.mp4" type="video/mp4" />
+              <source src="assets/mhb-sphere-hero.mov" type="video/quicktime" />
+            </video>
+            <div class="film-copy">
+              <span class="tag">Script de présentation</span>
+              <h3>Ordre recommandé</h3>
+              <p>1. Montrer la vidéo sans expliquer.</p>
+              <p>2. Dire : “Ce que vous venez de voir n'est pas une dépense, c'est un actif de revenus.”</p>
+              <p>3. Passer aux produits : naming, loges, LED, events, énergie, santé, tech.</p>
+              <p>4. Demander un engagement de principe ou un second rendez-vous avec le décideur final.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" id="ceo">
+        <div class="two-col">
+          <div>
+            <p class="eyebrow">Mémo CEO</p>
+            <h2>Si j'étais CEO de cette arena, je vendrais d'abord le risque commercial.</h2>
+            <p class="lead">
+              Une arena moderne ne se finance pas avec un PowerPoint. Elle se finance avec des contrats, des lettres
+              d'intention, des revenus premium prévendus et une gouvernance d'exploitation crédible.
+            </p>
+            <div class="cards two">
+              <article class="card">
+                <span class="tag">Décision attendue</span>
+                <h3>Créer un cercle de partenaires fondateurs</h3>
+                <p>10 à 15 entreprises invitées à structurer le naming, les loges, l'inventaire LED, les services, l'énergie et les événements.</p>
+              </article>
+              <article class="card">
+                <span class="tag">Principe NBA</span>
+                <h3>La salle est une entreprise média</h3>
+                <p>Chaque mètre carré doit produire une valeur : ticketing, hospitality, data, contenus, F&B, événements, musée et B2B.</p>
+              </article>
+            </div>
+          </div>
+          <aside class="memo">
+            <span class="tag">La phrase à dire en rendez-vous</span>
+            <strong>“Vous n'achetez pas un logo sur un mur. Vous achetez dix ans de relations, d'hospitalité et de visibilité dans le lieu le plus émotionnel du sport montpelliérain.”</strong>
+          </aside>
+        </div>
+      </section>
+
+      <section class="slide" id="marche">
+        <div>
+          <p class="eyebrow">Pourquoi Montpellier peut répondre</p>
+          <h2>Le territoire a déjà les secteurs capables de porter une arena.</h2>
+          <p class="lead">
+            Le MHB ne part pas de zéro : son Business Club annonce 170 sociétés partenaires. Autour de lui, Montpellier
+            dispose de filières fortes en logiciel, cybersécurité, santé globale, industries créatives, immobilier,
+            services, énergie et finance.
+          </p>
+          <div class="target-grid">
+            <article class="target">
+              <span class="target-sector">Logiciel</span>
+              <h3>Septeo</h3>
+              <p>8e éditeur logiciel français, basé à Lattes, 3 000 collaborateurs : cible naturelle naming ou tech premium.</p>
+            </article>
+            <article class="target">
+              <span class="target-sector">Avantages salariés</span>
+              <h3>Swile</h3>
+              <p>Licorne montpelliéraine : marque jeune, RH, mobilité, pouvoir d'achat et expérience collaborateurs.</p>
+            </article>
+            <article class="target">
+              <span class="target-sector">Santé globale</span>
+              <h3>Sanofi · HORIBA · Medincell</h3>
+              <p>MedVallée fédère santé, alimentation et environnement : territoire crédible pour performance et prévention.</p>
+            </article>
+            <article class="target">
+              <span class="target-sector">ICC</span>
+              <h3>Ubisoft · studios · esport</h3>
+              <p>La filière ICC revendique plus de 3 500 emplois, 980 studios/entreprises et 330 M€ de CA agrégé.</p>
+            </article>
+            <article class="target">
+              <span class="target-sector">Services</span>
+              <h3>FDI · Nicollin · banques</h3>
+              <p>Immobilier, propreté, finance et assurance : les acteurs B2B qui ont besoin de visibilité locale forte.</p>
+            </article>
+          </div>
+          <div class="memo" style="margin-top: 1rem">
+            <span class="tag">Lecture CEO</span>
+            <strong>La cible n'est pas “un sponsor”. La cible est un portefeuille de 12 partenaires qui ont chacun une raison business différente de signer.</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide">
+        <div class="two-col">
+          <div>
+            <p class="eyebrow">Benchmark arena</p>
+            <h2>Les grandes salles se vendent comme des plateformes d'expérience.</h2>
+            <p class="lead">
+              Accor, adidas, Chase Center et Intuit Dome montrent la même logique : le naming n'est pas une enseigne,
+              c'est un partenariat stratégique avec hospitalité, contenus, services, communauté et usage annuel.
+            </p>
+            <div class="cards two">
+              <article class="card">
+                <span class="tag">France</span>
+                <h3>adidas Arena</h3>
+                <p>Paris : naming initial de 5 ans, renouvelable 7 ans, autour de 2,8 M€ par an pour une arena de 9 000 places.</p>
+              </article>
+              <article class="card">
+                <span class="tag">NBA</span>
+                <h3>Chase Center</h3>
+                <p>Warriors : arena privée de 1,4 Md$, pensée comme un quartier de divertissement, premium et corporate.</p>
+              </article>
+            </div>
+          </div>
+          <div class="visual-box">
+            <img src="assets/render-led.jpg" alt="Vue intérieure de la MHB Sphere avec sol LED" />
+            <div class="visual-pad">
+              <span class="caption">Notre différenciation : une arena compacte, moins chère qu'une grande salle NBA, mais pensée avec les mêmes principes commerciaux.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" id="offre">
+        <div>
+          <p class="eyebrow">Offre privée</p>
+          <h2>Créer quatre produits que les entreprises comprennent immédiatement.</h2>
+          <p class="lead">
+            Le projet doit être présenté comme une architecture de revenus. Chaque partenaire sait ce qu'il achète,
+            pourquoi c'est rare, comment il l'active et quelle visibilité il reçoit.
+          </p>
+          <div class="packages">
+            <article class="package">
+              <span class="tag">01 · Partenaire titre</span>
+              <h3>Naming MHB Sphere</h3>
+              <p>8 à 10 ans, nom de l'arena, façade, broadcast, contenus, hospitalité majeure, priorité d'événements et droits d'activation.</p>
+              <p><strong>Objectif : 0,8 à 1,5 M€ / an</strong></p>
+            </article>
+            <article class="package">
+              <span class="tag">02 · Fondateurs</span>
+              <h3>6 partenaires piliers</h3>
+              <p>Tech, santé, énergie, finance, services, ICC : naming d'espaces, contenus LED, loges, événements propriétaires.</p>
+              <p><strong>Objectif : 250 à 600 k€ / an chacun</strong></p>
+            </article>
+            <article class="package">
+              <span class="tag">03 · Premium</span>
+              <h3>Loges et club seats</h3>
+              <p>12 loges, sièges business, salons, accès avant-match, dîners dirigeants, privatisations et relation client.</p>
+              <p><strong>Objectif : 2,5 à 4,0 M€ / an</strong></p>
+            </article>
+          </div>
+          <div class="packages">
+            <article class="package">
+              <span class="tag">04 · Média</span>
+              <h3>LED ring + sol LED</h3>
+              <p>Séquences sponsorisées : entrée joueurs, temps morts, replay, célébrations, social clips, data et gamification.</p>
+              <p><strong>Objectif : 0,8 à 1,4 M€ / an</strong></p>
+            </article>
+            <article class="package">
+              <span class="tag">05 · B2B</span>
+              <h3>MHB Events</h3>
+              <p>Séminaires, lancements de produit, galas, conférences, team building, tournois entreprises et salons spécialisés.</p>
+              <p><strong>Objectif : 1,0 à 1,6 M€ / an</strong></p>
+            </article>
+            <article class="package">
+              <span class="tag">06 · Impact</span>
+              <h3>Énergie, formation, jeunesse</h3>
+              <p>Toiture solaire, mobilité, école du handball, sport féminin, insertion, santé et programme territorial mesurable.</p>
+              <p><strong>Objectif : 500 k€ à 1,0 M€ / an</strong></p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide">
+        <div class="two-col">
+          <div>
+            <p class="eyebrow">Expérience premium</p>
+            <h2>La salle doit vendre le “moment dirigeant”.</h2>
+            <p class="lead">
+              Un CEO ne signe pas seulement pour voir un match. Il signe parce que la loge devient un outil de vente,
+              de fidélisation, de recrutement, de prestige interne et d'accès au réseau local.
+            </p>
+            <div class="cards two">
+              <article class="card">
+                <span class="tag">Usage client</span>
+                <h3>Inviter sans banaliser</h3>
+                <p>Clients stratégiques, prospects, actionnaires, collaborateurs clés et partenaires institutionnels.</p>
+              </article>
+              <article class="card">
+                <span class="tag">Usage annuel</span>
+                <h3>Hors match inclus</h3>
+                <p>Petits-déjeuners, board meetings, soirées privées, présentations produits et hospitalité événementielle.</p>
+              </article>
+            </div>
+          </div>
+          <div class="visual-box">
+            <video muted playsinline autoplay loop preload="metadata" poster="assets/render-premium.jpg">
+              <source src="assets/vip-lounges.mp4" type="video/mp4" />
+            </video>
+            <div class="visual-pad"><span class="caption">Loges : l'inventaire rare qui permet de transformer l'émotion sportive en revenu récurrent.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide">
+        <div class="two-col">
+          <div>
+            <p class="eyebrow">L'arena comme média</p>
+            <h2>Le sol LED est notre argument de rupture.</h2>
+            <p class="lead">
+              La majorité des clubs vendent de la visibilité statique. La MHB Sphere doit vendre des moments :
+              séquences scénarisées, contenus sponsorisés, activations social media et changement rapide d'identité pour d'autres événements.
+            </p>
+            <div class="memo">
+              <span class="tag">Positionnement commercial</span>
+              <strong>“Le sponsor ne paye pas pour être vu tout le temps. Il paye pour être vu au bon moment.”</strong>
+            </div>
+          </div>
+          <div class="visual-box arena-svg" aria-label="Schéma LED de la MHB Sphere">
+            <svg viewBox="0 0 760 520" role="img">
+              <defs>
+                <linearGradient id="floor" x1="0" x2="1">
+                  <stop offset="0" stop-color="#1d7dff" stop-opacity="0.38" />
+                  <stop offset="1" stop-color="#62e7c0" stop-opacity="0.24" />
+                </linearGradient>
+                <filter id="blur">
+                  <feGaussianBlur stdDeviation="7" result="b" />
+                  <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+                </filter>
+              </defs>
+              <rect width="760" height="520" rx="8" fill="#08111f" />
+              <ellipse cx="380" cy="260" rx="330" ry="182" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="24" />
+              <ellipse cx="380" cy="260" rx="286" ry="145" fill="none" stroke="#1d7dff" stroke-opacity="0.9" stroke-width="10" filter="url(#blur)" />
+              <rect x="178" y="158" width="404" height="214" rx="8" fill="url(#floor)" stroke="#cce7ff" stroke-opacity="0.6" />
+              <line x1="380" y1="158" x2="380" y2="372" stroke="#fff" stroke-opacity="0.42" />
+              <circle cx="380" cy="265" r="50" fill="none" stroke="#fff" stroke-opacity="0.48" />
+              <path d="M178 210 C250 174 510 174 582 210" fill="none" stroke="#ffd166" stroke-width="5" stroke-linecap="round" />
+              <path d="M178 320 C250 356 510 356 582 320" fill="none" stroke="#ffd166" stroke-width="5" stroke-linecap="round" />
+              <text x="380" y="86" fill="#f7fbff" font-size="30" font-weight="900" text-anchor="middle">LED ring 360°</text>
+              <text x="380" y="455" fill="#cce7ff" font-size="22" font-weight="900" text-anchor="middle">Sol LED : sport, contenus, sponsors, concerts, esport</text>
+              <text x="380" y="274" fill="#f7fbff" font-size="28" font-weight="900" text-anchor="middle">MHB</text>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" id="financement">
+        <div>
+          <p class="eyebrow">Business plan de décision</p>
+          <h2>Les chiffres doivent servir à obtenir des lettres d'intention.</h2>
+          <p class="lead">
+            La première étape n'est pas de figer un budget définitif. C'est de prouver que le marché privé peut
+            absorber une partie du risque commercial avant de demander l'effort public et bancaire.
+          </p>
+          <div class="table" role="table" aria-label="Modèle économique base">
+            <div class="table-row table-head"><span>Source</span><span>Hypothèse CEO</span><span>Base annuelle</span></div>
+            <div class="table-row"><span>Billetterie MHB</span><span>32 dates sportives, ticket moyen net 22 €, abos et match par match sans double comptage.</span><strong>3,85 M€</strong></div>
+            <div class="table-row"><span>Premium</span><span>Loges, club seats, salons B2B, packages saison, catering et privatisations.</span><strong>3,20 M€</strong></div>
+            <div class="table-row"><span>Naming</span><span>Contrat 8-10 ans, marque régionale ou nationale, actif prioritaire à vendre en premier.</span><strong>1,20 M€</strong></div>
+            <div class="table-row"><span>LED média</span><span>Ring 360°, sol LED, écrans, séquences partenaires et contenus social media.</span><strong>1,10 M€</strong></div>
+            <div class="table-row"><span>Events externes</span><span>45 dates : concerts moyens, esport, galas, conventions, sport amateur, séminaires.</span><strong>1,40 M€</strong></div>
+            <div class="table-row"><span>MHB Events</span><span>Lancements produits, team building, dîners dirigeants, événements partenaires.</span><strong>1,00 M€</strong></div>
+            <div class="table-row"><span>F&B, retail, musée</span><span>Restauration, boutique, MHB Museum, tours, familles et tourisme sportif.</span><strong>1,35 M€</strong></div>
+            <div class="table-row total"><span>Total revenus</span><span>Exploitation stabilisée à partir de la troisième année complète.</span><strong>13,4 M€</strong></div>
+          </div>
+          <div class="cards three">
+            <article class="card scenario">
+              <span class="tag">Conservateur</span>
+              <h3>1,1 M€ EBITDA</h3>
+              <p>Moins d'événements, naming modéré, occupation 72 %, hospitalité ramp-up lente.</p>
+            </article>
+            <article class="card scenario featured">
+              <span class="tag">Base</span>
+              <h3>3,3 M€ EBITDA</h3>
+              <p>13,4 M€ revenus, 10,1 M€ OPEX, hospitalité vendue à 80 %, 45 événements externes.</p>
+            </article>
+            <article class="card scenario">
+              <span class="tag">Ambitieux</span>
+              <h3>5,4 M€ EBITDA</h3>
+              <p>Calendrier fort, naming premium, plus de B2B et meilleur yield ticketing.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide">
+        <div class="two-col">
+          <div>
+            <p class="eyebrow">Structure de financement</p>
+            <h2>Ce que je demanderais au privé avant le go/no-go.</h2>
+            <p class="lead">
+              Un investisseur sérieux veut voir une pile de revenus contractualisables. L'objectif est de sécuriser
+              15 à 25 M€ de valeur contractuelle privée sur 8 à 10 ans, avant la décision finale.
+            </p>
+            <div class="cards two">
+              <article class="card">
+                <span class="tag">Cash et contrats</span>
+                <h3>Préventes premium</h3>
+                <p>Acomptes de loges, engagements pluriannuels, droits LED et naming d'espaces.</p>
+              </article>
+              <article class="card">
+                <span class="tag">Réduction du CAPEX</span>
+                <h3>Apports en nature</h3>
+                <p>Énergie, IT, écrans, services, nettoyage, sécurité, mobilier, data, WiFi et contenus.</p>
+              </article>
+            </div>
+          </div>
+          <div class="visual-box arena-svg" aria-label="Mix de financement privé">
+            <svg viewBox="0 0 760 520" role="img">
+              <rect width="760" height="520" rx="8" fill="#08111f" />
+              <text x="380" y="62" fill="#f7fbff" font-size="30" font-weight="900" text-anchor="middle">Pile privée à sécuriser</text>
+              <g transform="translate(94 110)">
+                <rect x="0" y="250" width="82" height="110" fill="#1d7dff" opacity="0.75" />
+                <rect x="98" y="180" width="82" height="180" fill="#62e7c0" opacity="0.78" />
+                <rect x="196" y="122" width="82" height="238" fill="#ffd166" opacity="0.84" />
+                <rect x="294" y="80" width="82" height="280" fill="#e31b2f" opacity="0.76" />
+                <rect x="392" y="150" width="82" height="210" fill="#cce7ff" opacity="0.72" />
+                <rect x="490" y="215" width="82" height="145" fill="#8ec5ff" opacity="0.72" />
+                <line x1="0" y1="360" x2="572" y2="360" stroke="#fff" stroke-opacity="0.32" />
+                <text x="41" y="392" fill="#aebdca" text-anchor="middle" font-size="15" font-weight="800">Naming</text>
+                <text x="139" y="392" fill="#aebdca" text-anchor="middle" font-size="15" font-weight="800">Loges</text>
+                <text x="237" y="392" fill="#aebdca" text-anchor="middle" font-size="15" font-weight="800">LED</text>
+                <text x="335" y="392" fill="#aebdca" text-anchor="middle" font-size="15" font-weight="800">Events</text>
+                <text x="433" y="392" fill="#aebdca" text-anchor="middle" font-size="15" font-weight="800">Dette</text>
+                <text x="531" y="392" fill="#aebdca" text-anchor="middle" font-size="15" font-weight="800">Nature</text>
+              </g>
+              <text x="380" y="476" fill="#cce7ff" font-size="22" font-weight="900" text-anchor="middle">Contrats d'abord. Travaux ensuite.</text>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide">
+        <div>
+          <p class="eyebrow">Gouvernance</p>
+          <h2>La crédibilité vient de l'opérateur, pas seulement du bâtiment.</h2>
+          <p class="lead">
+            Une arena premium doit être pilotée comme une société d'exploitation : revenue management, sales B2B,
+            programmation, opérations, maintenance, sécurité, contenus, data et CRM.
+          </p>
+          <div class="cards">
+            <article class="card"><span class="tag">CEO arena</span><h3>Direction unique</h3><p>Responsable P&L, contrats, calendrier, rentabilité, partenaires et reporting.</p></article>
+            <article class="card"><span class="tag">Sales</span><h3>Équipe corporate</h3><p>Commerciaux loges, comptes clés, naming, activation et renouvellement.</p></article>
+            <article class="card"><span class="tag">Programming</span><h3>Calendrier 365</h3><p>Sport, culture, entreprise, esport, écoles, musée et formats communautaires.</p></article>
+            <article class="card"><span class="tag">Data</span><h3>CRM et yield</h3><p>Billetterie dynamique, connaissance fan, offres partenaires et conversion B2B.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide">
+        <div class="two-col">
+          <div>
+            <p class="eyebrow">Territoire et image</p>
+            <h2>Le privé doit pouvoir dire : “nous avons construit le futur de Montpellier”.</h2>
+            <p class="lead">
+              La MHB Sphere doit être plus qu'un équipement sportif : un lieu d'affaires, de santé, de formation,
+              d'énergie, de création numérique et de fierté locale.
+            </p>
+            <div class="cards two">
+              <article class="card"><span class="tag">Impact</span><h3>Emploi et filières</h3><p>Maintenance, événementiel, restauration, technique, contenus, sécurité et formation.</p></article>
+              <article class="card"><span class="tag">RSE</span><h3>Programme mesurable</h3><p>Toiture solaire, mobilité, jeunes, sport féminin, inclusion et santé globale.</p></article>
+            </div>
+          </div>
+          <div class="visual-box">
+            <img src="assets/render-future.jpg" alt="Vision future de la MHB Sphere" />
+            <div class="visual-pad"><span class="caption">La promesse : une arena identifiable, rentable, responsable et utile au territoire.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" id="closing">
+        <div>
+          <p class="eyebrow">Plan de closing</p>
+          <h2>90 jours pour savoir si le privé suit vraiment.</h2>
+          <p class="lead">
+            La présentation doit mener à une séquence disciplinée : cible, rendez-vous, term sheets, lettres
+            d'intention, comité de financement. Pas de flou, pas de promesses vagues.
+          </p>
+          <div class="timeline">
+            <article>
+              <strong>Jours 1-15</strong>
+              <h3>War room commerciale</h3>
+              <p>Liste de 40 cibles, dossier CEO, vidéo, grille des actifs, pricing et responsable par compte.</p>
+            </article>
+            <article>
+              <strong>Jours 16-45</strong>
+              <h3>Rendez-vous fondateurs</h3>
+              <p>Présenter naming, loges, LED, énergie, santé, tech et événements à 15 décideurs prioritaires.</p>
+            </article>
+            <article>
+              <strong>Jours 46-75</strong>
+              <h3>Term sheets</h3>
+              <p>Transformer l'intérêt en montants, durées, droits, exclusivités, apports et conditions.</p>
+            </article>
+            <article>
+              <strong>Jours 76-90</strong>
+              <h3>Go / No-Go privé</h3>
+              <p>Valider la valeur contractuelle sécurisée, puis seulement ouvrir le tour public-banque-construction.</p>
+            </article>
+          </div>
+          <div class="memo" style="margin-top: 1rem">
+            <span class="tag">Ask finale</span>
+            <strong>Nous cherchons 3 partenaires fondateurs pilotes pour co-construire l'offre avant ouverture officielle du tour privé.</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide">
+        <div class="two-col">
+          <div>
+            <p class="eyebrow">Conclusion CEO</p>
+            <h2>Le MHB a déjà l'histoire. Il lui manque l'actif.</h2>
+            <p class="lead">
+              Le club a le palmarès, la base B2B, l'identité régionale et une marque sportive forte. La MHB Sphere
+              peut devenir le multiplicateur : plus de revenus, plus de réseau, plus d'attractivité et plus d'ambition européenne.
+            </p>
+            <div class="actions">
+              <a class="button" href="mailto:?subject=MHB%20Sphere%20-%20partenaire%20fondateur">Préparer les rendez-vous privés</a>
+              <a class="button secondary" href="#top">Retour au début</a>
+            </div>
+          </div>
+          <div class="visual-box">
+            <img src="assets/MUSEUM MHB.png" alt="Concept MHB Museum" />
+            <div class="visual-pad">
+              <span class="caption">MHB Museum : transformer l'histoire du club en expérience, tourisme sportif, merchandising et jours sans match.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="sources">
+      <strong>Sources publiques et hypothèses de travail.</strong>
+      MHB Business Club et 170 sociétés partenaires : <a href="https://www.montpellierhandball.com/fr/partenaires/devenir-partenaire">Montpellier Handball</a>.
+      Filières MedVallée : <a href="https://www.montpellier3m.fr/medvallee">Montpellier Méditerranée Métropole</a>.
+      ICC Montpellier : <a href="https://www.entreprendre-montpellier.com/nos-filieres-economiques-strategiques/industries-culturelles-et-creatives">Entreprendre à Montpellier</a>.
+      Septeo et cybersécurité : <a href="https://www.entreprendre-montpellier.com/en/actualites/montpellier-bastion-cybersecurity">Entreprendre à Montpellier</a>.
+      Accor Arena : <a href="https://www.hospitalitynet.org/news/4072103/accorhotels-signs-10-year-naming-rights-agreement-for-the-bercy-arena-paris">Hospitality Net</a>.
+      adidas Arena : <a href="https://www.thestadiumbusiness.com/2022/07/22/adidas-enters-naming-rights-market-with-paris-2024-venue/">The Stadium Business</a>.
+      Chase Center : <a href="https://www.ncsl.org/fiscal/stadium-game-back-in-play">NCSL stadium financing review</a>.
+      Les montants MHB Sphere restent des scénarios à valider par étude technique, devis, contrats, lettres d'intention et gouvernance d'exploitation.
+    </footer>
+  </body>
+</html>

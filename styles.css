@@ -116,6 +116,33 @@ a {
   color: var(--ink);
 }
 
+.language-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.language-switch a {
+  display: inline-grid;
+  min-width: 38px;
+  min-height: 32px;
+  place-items: center;
+  border-radius: 999px;
+  color: rgba(247, 251, 255, 0.64);
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+
+.language-switch a.is-active {
+  background: var(--ink);
+  color: var(--deep);
+}
+
 .hero {
   /* Extra height creates the scroll distance used to scrub the cinematic video. */
   position: relative;
@@ -611,6 +638,75 @@ h1 {
   margin-inline: auto;
 }
 
+.dossier-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.dossier-section::before {
+  content: "";
+  position: absolute;
+  inset: 10% -10% auto auto;
+  width: 420px;
+  height: 420px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(29, 125, 255, 0.18), transparent 66%);
+  pointer-events: none;
+}
+
+.dossier-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+
+.dossier-card {
+  display: flex;
+  min-height: 360px;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.35rem;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: var(--radius-xl);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.105), rgba(255, 255, 255, 0.03)),
+    rgba(4, 13, 26, 0.72);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.3);
+}
+
+.dossier-card span {
+  display: inline-grid;
+  min-width: 44px;
+  min-height: 34px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  color: var(--ice);
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+}
+
+.dossier-card h3 {
+  margin: 1.2rem 0 0;
+  font-size: 1.28rem;
+  line-height: 1.16;
+  letter-spacing: -0.045em;
+}
+
+.dossier-card p {
+  margin-bottom: 1.3rem;
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.dossier-card .button {
+  width: 100%;
+  margin-top: auto;
+}
+
 .vision {
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(420px, 1.05fr);
@@ -949,7 +1045,8 @@ h1 {
   .museum-grid,
   .five-cards,
   .revenue-grid,
-  .use-list {
+  .use-list,
+  .dossier-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -1001,8 +1098,17 @@ h1 {
   .museum-grid,
   .five-cards,
   .revenue-grid,
-  .use-list {
+  .use-list,
+  .dossier-grid {
     grid-template-columns: 1fr;
+  }
+
+  .language-switch {
+    margin-left: auto;
+  }
+
+  .dossier-card {
+    min-height: 300px;
   }
 
   .section {

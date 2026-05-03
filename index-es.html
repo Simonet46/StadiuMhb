@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Proyecto de transformación premium del estadio del Montpellier Handball: hospitalidad, innovación LED, ingresos de patrocinio y compromiso responsable."
+    />
+    <title>MHB Arena Visión | Proyecto Estadio Montpellier Handball</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#vision">Ir al contenido</a>
+
+    <header class="site-header" aria-label="Navegación principal">
+      <a class="brand" href="#top" aria-label="MHB Arena Visión">
+        <!-- Logo officiel préparé dans assets/logo-header-etoiles.png. Le texte MHB reste en secours si l'image est absente. -->
+        <img
+          src="assets/logo-header-etoiles.png"
+          alt="Montpellier Handball"
+          class="brand-logo"
+          onerror="this.hidden=true; this.nextElementSibling.hidden=false;"
+        />
+        <span class="brand-mark" hidden>MHB</span>
+        <span>Arena Visión</span>
+      </a>
+      <nav class="nav-links" aria-label="Secciones del proyecto">
+        <a href="#pourquoi">MHB</a>
+        <a href="#modele">Modelo</a>
+        <a href="#ville">Ciudad</a>
+        <a href="#led-floor">Sol LED</a>
+        <a href="#dossiers">Dossiers</a>
+      </nav>
+      <div class="language-switch" aria-label="Cambiar idioma">
+        <a href="index.html">FR</a>
+        <a class="is-active" href="index-es.html">ES</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero cinématique : la vidéo est chargée sur desktop puis pilotée par le scroll dans script.js. -->
+      <section class="hero" id="hero" aria-labelledby="hero-title">
+        <div class="hero-media" aria-hidden="true">
+          <video
+            id="heroVideo"
+            class="hero-video"
+            muted
+            playsinline
+            preload="auto"
+            poster="assets/render-hero.jpg"
+          >
+            <source src="assets/mhb-sphere-hero.mov" type="video/quicktime" />
+          </video>
+          <img class="hero-fallback" src="assets/render-hero.jpg" alt="" />
+          <div class="hero-overlay"></div>
+          <div class="hero-glow"></div>
+        </div>
+
+        <div class="hero-content reveal-on-load">
+          <div class="hero-logo-lockup">
+            <!-- Même logique que dans le header : utiliser le logo officiel avec étoiles. -->
+            <img
+              src="assets/logo-header-etoiles.png"
+              alt="Montpellier Handball"
+              onerror="this.hidden=true;"
+            />
+            <span>Montpellier Handball · Arena Visión</span>
+          </div>
+          <p class="eyebrow">Innovación única en Francia</p>
+          <h1 id="hero-title">Imaginar el futuro del Montpellier Handball</h1>
+          <p class="hero-subtitle">
+            Una arena más moderna, más responsable y más rentable.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#vision">Descubrir el proyecto</a>
+            <a class="button button-ghost" href="#partenaires">Ver oportunidades</a>
+          </div>
+        </div>
+
+        <div class="scroll-indicator" aria-hidden="true">
+          <span></span>
+          <p>Scroll para entrar</p>
+        </div>
+      </section>
+
+      <section class="section strategic-section" id="pourquoi">
+        <div class="section-kicker reveal">
+          <p class="eyebrow">Para el club</p>
+          <h2>¿Por qué este proyecto para el MHB?</h2>
+        </div>
+        <div class="strategic-layout">
+          <div class="strategic-copy reveal">
+            <p>
+              Este proyecto no es solo una modernización del estadio. Es una estrategia de crecimiento para el Montpellier Handball.
+            </p>
+            <p>
+              El objetivo es crear una herramienta capaz de aumentar los ingresos recurrentes del club, atraer nuevos socios,
+              reforzar la experiencia de los aficionados y reposicionar al MHB como una referencia europea del handball moderno.
+            </p>
+          </div>
+          <div class="card-grid four-cards">
+            <article class="glass-card reveal">
+              <span>01</span>
+              <h3>Ingresos premium</h3>
+              <p>Estructurar una oferta de hospitalidad clara, escasa y mejor valorizada.</p>
+            </article>
+            <article class="glass-card reveal">
+              <span>02</span>
+              <h3>Atractivo para sponsors</h3>
+              <p>Crear nuevos soportes visibles, medibles y activables.</p>
+            </article>
+            <article class="glass-card reveal">
+              <span>03</span>
+              <h3>Experiencia aficionados</h3>
+              <p>Reforzar la emoción, la proximidad y la calidad del espectáculo.</p>
+            </article>
+            <article class="glass-card reveal">
+              <span>04</span>
+              <h3>Ambición deportiva europea</h3>
+              <p>Dar al club un escenario coherente con su historia y sus ambiciones.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="intro-strip" aria-label="Indicateurs clés">
+        <article>
+          <strong>6 600</strong>
+          <span>plazas aprox.</span>
+        </article>
+        <article>
+          <strong>10</strong>
+          <span>palcos premium activables</span>
+        </article>
+        <article>
+          <strong>360°</strong>
+          <span>visibilidad LED ring</span>
+        </article>
+        <article>
+          <strong>Solaire</strong>
+          <span>cubierta productiva</span>
+        </article>
+      </section>
+
+      <section class="section vision" id="vision">
+        <div class="section-copy reveal">
+          <p class="eyebrow">Visión</p>
+          <h2>Transformar el FDI Stadium en una referencia europea del handball premium.</h2>
+          <p>
+            El proyecto propone una evolución realista, compacta y construible: una arena indoor de alrededor de
+            6.600 espectadores, pensada para intensificar el ambiente, mejorar la hospitalidad y crear nuevos
+            ingresos sin desnaturalizar la identidad del Montpellier Handball.
+          </p>
+          <p>
+            L'ambition est claire : offrir au club, à ses partenaires et à la Ciudad de Montpellier un équipement
+            plus moderne, plus exploitable et plus attractif toute l'année.
+          </p>
+        </div>
+        <div class="vision-card reveal">
+          <span>Arquitectura</span>
+          <h3>Compacta. Eficiente. Icónica.</h3>
+          <p>
+            Hormigón, acero y vidrio componen una envolvente sobria y durable, inspirada en las mejores arenas europeas.
+          </p>
+        </div>
+      </section>
+
+      <section class="section revenue-section alt-section" id="modele">
+        <div class="section-kicker reveal">
+          <p class="eyebrow">Inversión</p>
+          <h2>Un modelo económico más potente.</h2>
+          <p>
+            La arena se convierte en una plataforma de ingresos: palcos, hospitalidad, naming, publicidad dinámica,
+            eventos privados, conciertos, competiciones y activaciones de partners.
+          </p>
+        </div>
+        <div class="revenue-grid">
+          <article class="revenue-pill reveal">Palcos VIP</article>
+          <article class="revenue-pill reveal">LED ring patrocinado</article>
+          <article class="revenue-pill reveal">Suelo LED publicitario</article>
+          <article class="revenue-pill reveal">Naming de espacios</article>
+          <article class="revenue-pill reveal">Eventos B2B</article>
+          <article class="revenue-pill reveal">Conciertos y espectáculos</article>
+          <article class="revenue-pill reveal">Museo MHB</article>
+          <article class="revenue-pill reveal">Experiencias para partners</article>
+        </div>
+        <p class="statement reveal">Cada metro cuadrado debe ser explotable, activable y rentable.</p>
+      </section>
+
+      <section class="media-feature section" id="experience">
+        <div class="feature-image reveal">
+          <img src="assets/render-led.jpg" alt="Vue intérieure de l'arena avec sol LED et anneau lumineux" loading="lazy" />
+        </div>
+        <div class="feature-copy reveal">
+          <p class="eyebrow">Experiencia fan</p>
+          <h2>Una intensidad de partido amplificada por la luz, el sonido y el movimiento.</h2>
+          <div class="feature-list">
+            <article>
+              <h3>Suelo LED inteligente</h3>
+              <p>Líneas de juego legibles, animaciones controladas y publicidad dinámica integrada sin perturbar la práctica deportiva.</p>
+            </article>
+            <article>
+              <h3>Asientos luminosos</h3>
+              <p>Cada asiento integra una luz discreta, sincronizada en los momentos clave para crear una firma visual MHB.</p>
+            </article>
+            <article>
+              <h3>Atmósfera controlada</h3>
+              <p>Una arena densa, cercana a la cancha, diseñada para reforzar la presión deportiva y la calidad del espectáculo.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section civic-section" id="ville">
+        <div class="section-kicker reveal">
+          <p class="eyebrow">Para Montpellier</p>
+          <h2>Ce que la Ciudad de Montpellier y gagne.</h2>
+          <p>
+            Para Montpellier, ce projet représente plus qu’un équipement sportif. Il peut devenir un symbole
+            d’innovation, d’éco-responsabilité et d’attractivité territoriale.
+          </p>
+        </div>
+        <div class="card-grid civic-grid">
+          <article class="glass-card reveal">
+            <h3>Proyección de Montpellier</h3>
+            <p>Renforcer l’image d’une ville sportive, ambitieuse et tournée vers l’avenir.</p>
+          </article>
+          <article class="glass-card reveal">
+            <h3>Innovación deportiva y tecnológica</h3>
+            <p>Positionner la métropole sur un équipement différenciant et crédible.</p>
+          </article>
+          <article class="glass-card reveal">
+            <h3>Equipamiento utilizable todo el año</h3>
+            <p>Créer une infrastructure active au-delà du calendrier sportif.</p>
+          </article>
+          <article class="glass-card reveal">
+            <h3>Eventos culturales y económicos</h3>
+            <p>Accueillir des formats complémentaires : conventions, galas, concerts et rencontres B2B.</p>
+          </article>
+          <article class="glass-card reveal">
+            <h3>Imagen de ciudad sostenible</h3>
+            <p>Associer modernisation, sobriété énergétique et production solaire.</p>
+          </article>
+          <article class="glass-card reveal">
+            <h3>Creación de actividad local</h3>
+            <p>Soutenir l’écosystème événementiel, hôtelier, commercial et entrepreneurial.</p>
+          </article>
+        </div>
+        <p class="statement reveal">Une arena moderne peut devenir un moteur d’attractivité pour la ville, au-delà des soirs de match.</p>
+      </section>
+
+      <section class="section premium" id="premium">
+        <div class="premium-copy reveal">
+          <p class="eyebrow">Espacios premium</p>
+          <h2>Palcos vendibles como experiencias, no solo como asientos.</h2>
+          <p>
+            Environ dix loges au niveau intermédiaire, chacune avec balcon sur le terrain, assises confortables,
+            tables, service hospitalité et lumière chaude. Un produit premium lisible pour les entreprises locales,
+            les partenaires nationaux et les décideurs institutionnels.
+          </p>
+        </div>
+        <div class="premium-grid">
+          <article class="premium-card reveal">
+            <img src="assets/render-premium.jpg" alt="Loge premium avec balcon sur le terrain" loading="lazy" />
+            <h3>Hospitalité rentable</h3>
+            <p>Un inventaire limité, rare et valorisable match après match.</p>
+          </article>
+          <article class="premium-card reveal">
+            <video class="lazy-video" muted playsinline loop preload="none" poster="assets/render-premium.jpg">
+              <source data-src="assets/vip-lounges.mp4" type="video/mp4" />
+            </video>
+            <h3>Expérience partenaire</h3>
+            <p>Accueil, networking et visibilité dans un cadre plus exclusif.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section multiuse-section alt-section" id="multi-usage">
+        <div class="multiuse-copy reveal">
+          <p class="eyebrow">Explotación</p>
+          <h2>Una arena multiuso.</h2>
+          <p>
+            Grâce au sol LED et aux écrans intégrés, l’arena peut changer d’identité rapidement : handball,
+            futsal, basket, volley, esport, concerts, conventions, galas et événements d’entreprise.
+          </p>
+          <p class="statement small-statement">
+            Le sol LED transforme l’arena en surface adaptable, capable de passer d’un sport à un événement sans reconstruction lourde.
+          </p>
+        </div>
+        <div class="use-list reveal" aria-label="Usages possibles de l'arena">
+          <span>Matchs MHB</span>
+          <span>Finales régionales</span>
+          <span>Tournois internationaux</span>
+          <span>Concerts indoor</span>
+          <span>Esport</span>
+          <span>Conventions entreprises</span>
+          <span>Événements privés</span>
+          <span>Présentations de marques</span>
+        </div>
+      </section>
+
+      <section class="section led-differentiator" id="led-floor">
+        <div class="section-kicker reveal">
+          <p class="eyebrow">Diferenciador</p>
+          <h2>El suelo LED: el diferenciador.</h2>
+          <p>
+            Le sol LED est l’élément qui peut rendre ce projet unique en Europe dans le handball. Il permet
+            d’adapter le terrain, de créer des contenus visuels, d’intégrer des sponsors et de simplifier
+            la transformation de l’arena pour d’autres usages.
+          </p>
+        </div>
+        <div class="card-grid five-cards">
+          <article class="glass-card reveal">
+            <h3>Adaptation multi-sports</h3>
+            <p>Changer les lignes, les repères et l’identité du terrain selon l’événement.</p>
+          </article>
+          <article class="glass-card reveal">
+            <h3>Publicité dynamique</h3>
+            <p>Activer des contenus sponsorisés avec mesure et cohérence visuelle.</p>
+          </article>
+          <article class="glass-card reveal">
+            <h3>Expérience immersive</h3>
+            <p>Créer des séquences lumineuses fortes sans surcharger l’expérience sportive.</p>
+          </article>
+          <article class="glass-card reveal">
+            <h3>Valorisation des partenaires</h3>
+            <p>Offrir aux marques des moments visibles, contextualisés et premium.</p>
+          </article>
+          <article class="glass-card reveal">
+            <h3>Modernisation de la production TV</h3>
+            <p>Améliorer la lisibilité, les séquences d’avant-match et les contenus diffusables.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section partner-panel" id="partenaires">
+        <div class="partner-head reveal">
+          <p class="eyebrow">Oportunidades para partners</p>
+          <h2>El LED ring se convierte en el activo comercial central de la arena.</h2>
+          <p>
+            Visible depuis toutes les tribunes, l'écran circulaire suspendu concentre l'attention lors des entrées,
+            des arrêts de jeu, des célébrations et des séquences partenaires.
+          </p>
+        </div>
+        <div class="partner-grid">
+          <article class="reveal">
+            <span>01</span>
+            <h3>Partenaire titre LED ring</h3>
+            <p>Une présence 360° à haute valeur, associée aux moments les plus mémorables de l'expérience match.</p>
+          </article>
+          <article class="reveal">
+            <span>02</span>
+            <h3>Naming des loges</h3>
+            <p>Chaque espace premium peut devenir un territoire de marque avec hospitalité et contenu dédié.</p>
+          </article>
+          <article class="reveal">
+            <span>03</span>
+            <h3>Publicité dynamique</h3>
+            <p>Sol LED, écrans et scénographies offrent une visibilité flexible pour FDI Services Immobiliers et les futurs sponsors.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section museum-section alt-section" id="museum">
+        <div class="museum-visual reveal" aria-label="Visualisation de l'espace MHB Museum"></div>
+        <div class="museum-card reveal">
+          <p class="eyebrow">Patrimonio</p>
+          <h2>MHB Museum.</h2>
+          <p>
+            Le projet peut aussi intégrer un espace MHB Museum : un lieu dédié à l’histoire du club, aux titres,
+            aux grands joueurs, aux maillots historiques, aux archives vidéo et aux expériences interactives.
+          </p>
+          <p class="statement small-statement">Le MHB Museum permettrait de faire vivre le stade même les jours sans match.</p>
+        </div>
+        <div class="card-grid museum-grid">
+          <article class="glass-card reveal"><h3>Histoire du club</h3></article>
+          <article class="glass-card reveal"><h3>Expérience famille</h3></article>
+          <article class="glass-card reveal"><h3>Visites hors match</h3></article>
+          <article class="glass-card reveal"><h3>Merchandising</h3></article>
+          <article class="glass-card reveal"><h3>Tourisme sportif</h3></article>
+          <article class="glass-card reveal"><h3>Mémoire du handball montpelliérain</h3></article>
+        </div>
+      </section>
+
+      <section class="section budget-section" id="budget">
+        <div class="budget-hero reveal">
+          <p class="eyebrow">Hipótesis presupuestaria</p>
+          <h2>40 M€</h2>
+          <p>
+            L’ambition doit rester compatible avec une enveloppe réaliste. L’objectif n’est pas de copier une arena NBA,
+            mais d’adapter les meilleures idées à l’économie du handball européen.
+          </p>
+        </div>
+        <div class="budget-list reveal">
+          <span>Construction compacte</span>
+          <span>Matériaux durables</span>
+          <span>Technologies ciblées</span>
+          <span>Hospitalité rentable</span>
+          <span>Explotación toute l’année</span>
+        </div>
+        <p class="statement reveal">Le bon projet n’est pas le plus spectaculaire. C’est celui qui peut être financé, construit et exploité durablement.</p>
+      </section>
+
+      <section class="section impact" id="impact">
+        <div class="impact-copy reveal">
+          <p class="eyebrow">Impacto económico</p>
+          <h2>Un modèle conçu pour augmenter les revenus récurrents du club.</h2>
+          <p>
+            La modernisation ne se limite pas à l'image. Elle crée un inventaire commercial nouveau : hospitalité,
+            naming, contenus LED, événements privés et activation des partenaires hors jours de match.
+          </p>
+        </div>
+        <div class="metrics reveal" aria-label="Sources de valeur du projet">
+          <article>
+            <strong>VIP</strong>
+            <span>revenus hospitalité</span>
+          </article>
+          <article>
+            <strong>LED</strong>
+            <span>supports sponsorisables</span>
+          </article>
+          <article>
+            <strong>B2B</strong>
+            <span>événements et relations publiques</span>
+          </article>
+          <article>
+            <strong>Club</strong>
+            <span>attractivité sportive et commerciale</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="section eco">
+        <div class="eco-card reveal">
+          <p class="eyebrow">Compromiso ecológico</p>
+          <h2>Une arena responsable, alignée avec les priorités de Montpellier.</h2>
+          <p>
+            La toiture solaire, l'efficacité énergétique, les matériaux robustes et une exploitation mieux pilotée
+            positionnent le projet comme un investissement durable, cohérent avec les attentes de la mairie et des institutions publiques.
+          </p>
+        </div>
+        <div class="eco-visual reveal" aria-hidden="true">
+          <div class="solar-grid"></div>
+        </div>
+      </section>
+
+      <section class="section future" id="future">
+        <div class="future-media reveal">
+          <img src="assets/render-future.jpg" alt="Visión future d'une arena MHB plus avancée" loading="lazy" />
+        </div>
+        <div class="future-copy reveal">
+          <p class="eyebrow">Visión future</p>
+          <h2>Préparer l'étape suivante : une nouvelle arena encore plus ambitieuse.</h2>
+          <p>
+            Cette transformation peut devenir une première phase stratégique : prouver le potentiel économique,
+            renforcer l'écosystème partenaires et ouvrir, à terme, la voie vers une arena nouvelle génération pour le handball montpelliérain.
+          </p>
+        </div>
+      </section>
+
+      <section class="section dossier-section alt-section" id="dossiers">
+        <div class="section-kicker reveal">
+          <p class="eyebrow">Dossiers separados</p>
+          <h2>Profundizar el proyecto sin sobrecargar la landing.</h2>
+          <p>
+            Los documentos detallados se abren en una nueva ventana para adaptar la presentación al interlocutor correcto:
+            dirección del club, instituciones, partners privados o análisis presupuestario.
+          </p>
+        </div>
+        <div class="dossier-grid">
+          <article class="dossier-card reveal">
+            <span>FR</span>
+            <h3>Budget prévisionnel 40 M€</h3>
+            <p>Hipótesis prudente con partidas de obra, tecnologías seleccionadas, hospitalidad y contingencia.</p>
+            <a class="button button-primary" href="mhb-sphere-budget-40m-fr.html" target="_blank" rel="noopener">
+              Abrir budget FR
+            </a>
+          </article>
+          <article class="dossier-card reveal">
+            <span>ES</span>
+            <h3>Presupuesto 40 M€</h3>
+            <p>Desglose presupuestario en español para lectura rápida y conversación financiera.</p>
+            <a class="button button-ghost" href="mhb-sphere-presupuesto-40m.html" target="_blank" rel="noopener">
+              Abrir presupuesto
+            </a>
+          </article>
+          <article class="dossier-card reveal">
+            <span>ES</span>
+            <h3>Business plan ejecutivo</h3>
+            <p>Ingresos potenciales, gastos fijos, financiación y gobernanza del proyecto MHB Sphere.</p>
+            <a class="button button-ghost" href="mhb-sphere-business-plan.html" target="_blank" rel="noopener">
+              Abrir business plan
+            </a>
+          </article>
+          <article class="dossier-card reveal">
+            <span>FR</span>
+            <h3>Dossier partenaires fondateurs</h3>
+            <p>Presentación privada para empresas, CEO y partners premium.</p>
+            <a class="button button-primary" href="mhb-sphere-presentation-privee.html" target="_blank" rel="noopener">
+              Abrir presentación
+            </a>
+          </article>
+        </div>
+      </section>
+
+      <section class="final-cta" id="contact">
+        <div class="final-inner reveal">
+          <p class="eyebrow">Mensaje final</p>
+          <h2>Un stade plus moderne, plus rentable, plus responsable et plus ambitieux.</h2>
+          <p>
+            Le futur du Montpellier Handball ne se joue pas seulement sur le terrain. Il se construit aussi dans l’expérience,
+            l’innovation, les revenus et la capacité du club à attirer les meilleurs partenaires.
+          </p>
+          <p>
+            MHB Arena Visión propose une trajectoire claire : un stade plus moderne, plus rentable, plus responsable et plus ambitieux.
+          </p>
+          <a class="button button-primary" href="mailto:contact@montpellierhandball.com?subject=Projet%20MHB%20Arena%20Visión">
+            Preparar un estudio de factibilidad
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>MHB Arena Visión · Concepto de renovación y evolución del estadio</p>
+      <a href="#top">Volver arriba</a>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+    <script src="script.js" defer></script>
+  </body>
+</html>

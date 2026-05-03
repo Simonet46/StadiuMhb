@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Budget prévisionnel de 40 millions d'euros pour la MHB Sphere à Montpellier, avec lots de travaux, entreprises, quantités, prix unitaires et sous-totaux."
+    />
+    <title>MHB Sphere | Budget 40 M€</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #05070c;
+        --text: #f7fbff;
+        --muted: #a9b7c7;
+        --line: rgba(255, 255, 255, 0.15);
+        --cyan: #cce7ff;
+        --green: #63e6be;
+        --max: 1180px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background:
+          linear-gradient(180deg, rgba(5, 7, 12, 0.2), #05070c 82%),
+          url("assets/render-hero.jpg") center top / 100% auto no-repeat,
+          #05070c;
+        color: var(--text);
+        font-family: Manrope, "Segoe UI", sans-serif;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1rem clamp(1rem, 4vw, 3rem);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(5, 7, 12, 0.84);
+        backdrop-filter: blur(18px);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        font-weight: 900;
+      }
+
+      .brand img {
+        max-height: 40px;
+        max-width: 116px;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: clamp(0.8rem, 2vw, 1.6rem);
+        color: rgba(247, 251, 255, 0.72);
+        font-size: 0.88rem;
+        font-weight: 800;
+      }
+
+      .hero,
+      .section,
+      .footer {
+        width: min(var(--max), calc(100% - 2rem));
+        margin-inline: auto;
+      }
+
+      .hero {
+        min-height: 92vh;
+        display: grid;
+        align-content: end;
+        padding: 8rem 0 5rem;
+      }
+
+      .eyebrow {
+        margin: 0 0 1rem;
+        color: var(--cyan);
+        font-size: 0.78rem;
+        font-weight: 900;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        text-wrap: pretty;
+      }
+
+      h1 {
+        max-width: 1080px;
+        margin: 0;
+        font-size: clamp(3.1rem, 7vw, 7.2rem);
+        line-height: 0.9;
+        letter-spacing: -0.075em;
+        text-shadow: 0 24px 80px rgba(0, 0, 0, 0.9);
+      }
+
+      h2 {
+        margin: 0;
+        font-size: clamp(2.2rem, 5vw, 5.1rem);
+        line-height: 0.98;
+        letter-spacing: -0.07em;
+      }
+
+      .hero p:not(.eyebrow),
+      .section-head p,
+      .card p,
+      .note,
+      .footer {
+        color: rgba(247, 251, 255, 0.7);
+        line-height: 1.75;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.85rem;
+        margin-top: 1.6rem;
+      }
+
+      .button {
+        display: inline-flex;
+        min-height: 50px;
+        align-items: center;
+        justify-content: center;
+        padding: 0 1.15rem;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--text);
+        color: var(--bg);
+        font-weight: 900;
+      }
+
+      .button.secondary {
+        background: rgba(255, 255, 255, 0.08);
+        color: var(--text);
+      }
+
+      .section {
+        padding: clamp(4.5rem, 9vw, 8rem) 0;
+      }
+
+      .section-head {
+        max-width: 900px;
+        margin-bottom: 2.2rem;
+      }
+
+      .kpis {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--line);
+        box-shadow: 0 30px 100px rgba(0, 0, 0, 0.42);
+      }
+
+      .kpis article,
+      .card,
+      .note {
+        background: rgba(9, 18, 32, 0.88);
+      }
+
+      .kpis article {
+        padding: clamp(1.2rem, 3vw, 2rem);
+      }
+
+      .kpis strong {
+        display: block;
+        font-size: clamp(1.8rem, 4vw, 3.2rem);
+        line-height: 1;
+        letter-spacing: -0.06em;
+      }
+
+      .kpis span {
+        display: block;
+        margin-top: 0.55rem;
+        color: var(--muted);
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+      }
+
+      .card,
+      .note {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        box-shadow: 0 22px 70px rgba(0, 0, 0, 0.24);
+      }
+
+      .card {
+        min-height: 210px;
+        padding: 1.35rem;
+      }
+
+      .card span {
+        display: block;
+        color: var(--cyan);
+        font-size: 0.78rem;
+        font-weight: 900;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .card h3 {
+        margin: 0.8rem 0 0;
+        color: var(--text);
+        font-size: 1.28rem;
+        line-height: 1.18;
+        letter-spacing: -0.035em;
+      }
+
+      .sheet-wrap {
+        overflow-x: auto;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.08);
+        box-shadow: 0 30px 100px rgba(0, 0, 0, 0.32);
+      }
+
+      .sheet {
+        width: 100%;
+        min-width: 1120px;
+        border-collapse: collapse;
+        background: rgba(9, 18, 32, 0.96);
+      }
+
+      .sheet th,
+      .sheet td {
+        padding: 0.78rem 0.85rem;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        text-align: left;
+        vertical-align: top;
+      }
+
+      .sheet th {
+        position: sticky;
+        top: 72px;
+        z-index: 2;
+        background: rgba(22, 35, 54, 0.98);
+        color: rgba(247, 251, 255, 0.78);
+        font-size: 0.72rem;
+        font-weight: 900;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .sheet td {
+        color: rgba(247, 251, 255, 0.82);
+        font-size: 0.9rem;
+        line-height: 1.45;
+      }
+
+      .sheet td:first-child {
+        color: var(--cyan);
+        font-weight: 900;
+      }
+
+      .sheet .num {
+        text-align: right;
+        white-space: nowrap;
+      }
+
+      .sheet .group td {
+        background:
+          linear-gradient(90deg, rgba(29, 125, 255, 0.22), rgba(227, 27, 47, 0.12)),
+          rgba(255, 255, 255, 0.08);
+        color: var(--text);
+        font-weight: 900;
+      }
+
+      .sheet .total td {
+        background: rgba(99, 230, 190, 0.15);
+        color: var(--text);
+        font-size: 1rem;
+        font-weight: 900;
+      }
+
+      .note {
+        margin-top: 1.4rem;
+        padding: 1.35rem;
+        border-color: rgba(99, 230, 190, 0.34);
+        background:
+          linear-gradient(135deg, rgba(99, 230, 190, 0.12), rgba(29, 125, 255, 0.08)),
+          rgba(9, 18, 32, 0.88);
+      }
+
+      .note strong {
+        color: var(--green);
+      }
+
+      .footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 2.5rem 0 3rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        font-size: 0.9rem;
+      }
+
+      .footer p {
+        max-width: 820px;
+        margin: 0;
+      }
+
+      .footer a {
+        color: var(--cyan);
+      }
+
+      @media (max-width: 980px) {
+        .nav-links {
+          display: none;
+        }
+
+        .kpis,
+        .grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 680px) {
+        body {
+          background-size: auto 62vh;
+        }
+
+        .hero {
+          min-height: 84vh;
+          padding-top: 6rem;
+        }
+
+        .kpis,
+        .grid {
+          grid-template-columns: 1fr;
+        }
+
+        .button {
+          width: 100%;
+        }
+
+        .footer {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="nav">
+      <a class="brand" href="#top" aria-label="MHB Sphere">
+        <img src="assets/logo-header-etoiles.png" alt="Montpellier Handball" />
+        <span>MHB Sphere</span>
+      </a>
+      <nav class="nav-links" aria-label="Sections du budget">
+        <a href="#calcul">Calcul</a>
+        <a href="#lots">Lots</a>
+        <a href="#tableau">Tableau</a>
+        <a href="#defense">Défense</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <p class="eyebrow">Budget prévisionnel · Montpellier</p>
+        <h1>Pourquoi la MHB Sphere coûte 40 millions d'euros</h1>
+        <p>
+          Je me place ici comme architecte, ingénieur, maître d'ouvrage, dirigeant d'arena et patron d'entreprise de
+          construction montpelliérain. L'objectif est de montrer, poste par poste, comment les 40 M€ seraient engagés.
+        </p>
+        <div class="actions">
+          <a class="button" href="#tableau">Voir le tableau de prix</a>
+          <a class="button secondary" href="#defense">Lire l'argumentaire</a>
+        </div>
+      </section>
+
+      <section class="section" id="calcul">
+        <div class="kpis">
+          <article><strong>40 M€</strong><span>budget total cible</span></article>
+          <article><strong>6 600</strong><span>places estimées</span></article>
+          <article><strong>6 060 €</strong><span>coût moyen par siège</span></article>
+          <article><strong>24 mois</strong><span>travaux et mise en service</span></article>
+        </div>
+      </section>
+
+      <section class="section" id="lots">
+        <div class="section-head">
+          <p class="eyebrow">Lecture de constructeur</p>
+          <h2>Le budget tient si l'on construit une arena compacte, premium et très contrôlée.</h2>
+          <p>
+            À Montpellier, je ne vendrais pas ce projet comme un simple gymnase amélioré. Je le présenterais comme un
+            équipement sportif, événementiel et commercial. Les 40 M€ financent la structure, les installations, la
+            technologie, les espaces VIP, l'énergie, la sécurité et une réserve réaliste de chantier.
+          </p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <span>01</span>
+            <h3>Un bâtiment maîtrisé</h3>
+            <p>La capacité reste autour de 6 600 places pour limiter les coûts de charpente, de couverture, d'évacuation et de maintenance.</p>
+          </article>
+          <article class="card">
+            <span>02</span>
+            <h3>Des lots qui créent du revenu</h3>
+            <p>Les loges, lounges, LED, boutique, musée et espaces partenaires sont intégrés dès le départ car ils doivent générer de la recette.</p>
+          </article>
+          <article class="card">
+            <span>03</span>
+            <h3>Une marge d'imprévus</h3>
+            <p>Je garde 3 M€ de contingence pour absorber les hausses de matériaux, adaptations techniques et négociations de fin de chantier.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="tableau">
+        <div class="section-head">
+          <p class="eyebrow">Tableau type Excel · prix France / Montpellier</p>
+          <h2>Entreprises, corps de métier, quantités et prix unitaires.</h2>
+          <p>
+            Ce tableau est un budget d'avant-projet. Il sert à discuter avec la Métropole, le club, les financeurs et
+            les entreprises avant le chiffrage définitif. Les montants devront ensuite être confirmés par appels
+            d'offres.
+          </p>
+        </div>
+
+        <div class="sheet-wrap">
+          <table class="sheet" aria-label="Budget détaillé de la MHB Sphere">
+            <thead>
+              <tr>
+                <th>Lot</th>
+                <th>Entreprise / corps de métier</th>
+                <th>Travaux ou fournitures</th>
+                <th class="num">Quantité</th>
+                <th class="num">Prix unitaire estimatif</th>
+                <th class="num">Sous-total</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="group"><td colspan="6">A · Études, conception et autorisations · 2,40 M€</td></tr>
+              <tr><td>A01</td><td>Agence d'architecture</td><td>Concept, plans, permis, identité architecturale et coordination générale.</td><td class="num">1 forfait</td><td class="num">650 000 €</td><td class="num">650 000 €</td></tr>
+              <tr><td>A02</td><td>Bureaux d'études structure, béton, acier, MEP</td><td>Calculs structurels, électricité, CVC, plomberie, incendie et fluides.</td><td class="num">1 forfait</td><td class="num">720 000 €</td><td class="num">720 000 €</td></tr>
+              <tr><td>A03</td><td>Économiste, OPC, BIM manager, AMO</td><td>Métrés, planning, maquette BIM, contrôle budgétaire et assistance au maître d'ouvrage.</td><td class="num">1 forfait</td><td class="num">480 000 €</td><td class="num">480 000 €</td></tr>
+              <tr><td>A04</td><td>Contrôle technique, SPS, géotechnique, acoustique</td><td>Études de sol, sécurité, accessibilité, acoustique, évacuation et conformité réglementaire.</td><td class="num">1 forfait</td><td class="num">550 000 €</td><td class="num">550 000 €</td></tr>
+
+              <tr class="group"><td colspan="6">B · Préparation du site · 2,00 M€</td></tr>
+              <tr><td>B01</td><td>Entreprise générale, grutiers, base vie</td><td>Installation de chantier, clôtures, grues, cantonnements, énergie temporaire et sécurité.</td><td class="num">1 forfait</td><td class="num">600 000 €</td><td class="num">600 000 €</td></tr>
+              <tr><td>B02</td><td>Démolition, dévoiement de réseaux</td><td>Démolitions partielles, protections, nettoyage, réseaux existants et logistique urbaine.</td><td class="num">1 forfait</td><td class="num">550 000 €</td><td class="num">550 000 €</td></tr>
+              <tr><td>B03</td><td>Terrassiers, conducteurs d'engins, topographes</td><td>Terrassements, plateforme, compactage, drainage initial et préparation des fondations.</td><td class="num">25 000 m³</td><td class="num">34 €/m³</td><td class="num">850 000 €</td></tr>
+
+              <tr class="group"><td colspan="6">C · Structure, toiture et enveloppe · 10,00 M€</td></tr>
+              <tr><td>C01</td><td>Gros oeuvre: coffreurs, ferrailleurs, bétonneurs</td><td>Fondations, dalles, poteaux, voiles, escaliers et noyaux en béton armé.</td><td class="num">7 000 m³</td><td class="num">520 €/m³</td><td class="num">3 640 000 €</td></tr>
+              <tr><td>C02</td><td>Préfabrication béton et pose de gradins</td><td>Gradins préfabriqués, supports de sièges, vomitoires et pièces répétitives.</td><td class="num">6 600 places</td><td class="num">290 €/place</td><td class="num">1 914 000 €</td></tr>
+              <tr><td>C03</td><td>Charpentier métallique, soudeurs, monteurs</td><td>Fermes, poutres, contreventements, supports de couverture et charpente principale.</td><td class="num">1 050 t</td><td class="num">3 300 €/t</td><td class="num">3 465 000 €</td></tr>
+              <tr><td>C04</td><td>Couvreurs, étancheurs, façadiers</td><td>Couverture, étanchéité, bardage, isolation, habillage et fermetures extérieures.</td><td class="num">7 000 m²</td><td class="num">140,14 €/m²</td><td class="num">981 000 €</td></tr>
+
+              <tr class="group"><td colspan="6">D · Gradins, sièges et finitions publiques · 4,20 M€</td></tr>
+              <tr><td>D01</td><td>Fabricant de sièges sportifs</td><td>Sièges standards et premium, fixations, numérotation et pièces de rechange.</td><td class="num">6 600 sièges</td><td class="num">185 €/siège</td><td class="num">1 221 000 €</td></tr>
+              <tr><td>D02</td><td>Entreprises de second oeuvre</td><td>Sols, peinture, sanitaires, portes, revêtements, circulations et finitions intérieures.</td><td class="num">8 500 m²</td><td class="num">210 €/m²</td><td class="num">1 785 000 €</td></tr>
+              <tr><td>D03</td><td>Serrurerie, signalétique, accessibilité</td><td>Garde-corps, mains courantes, signalétique, PMR et éléments d'évacuation.</td><td class="num">1 forfait</td><td class="num">594 000 €</td><td class="num">594 000 €</td></tr>
+              <tr><td>D04</td><td>Nettoyage, reprises et finitions de livraison</td><td>Protection, nettoyage fin, corrections, finitions de réception et réserves mineures.</td><td class="num">1 forfait</td><td class="num">600 000 €</td><td class="num">600 000 €</td></tr>
+
+              <tr class="group"><td colspan="6">E · Installations techniques · 5,40 M€</td></tr>
+              <tr><td>E01</td><td>Électriciens CFO/CFA</td><td>Alimentation, tableaux, câblage, secours, prises techniques et distribution.</td><td class="num">1 forfait</td><td class="num">1 450 000 €</td><td class="num">1 450 000 €</td></tr>
+              <tr><td>E02</td><td>Entreprise CVC</td><td>Climatisation, ventilation, extraction, conduits, régulation et confort public.</td><td class="num">1 forfait</td><td class="num">1 620 000 €</td><td class="num">1 620 000 €</td></tr>
+              <tr><td>E03</td><td>Plombiers, sprinklers, sécurité incendie</td><td>Plomberie, sanitaires, protection incendie, pompes, hydrants et alarmes.</td><td class="num">1 forfait</td><td class="num">860 000 €</td><td class="num">860 000 €</td></tr>
+              <tr><td>E04</td><td>Ascensoristes</td><td>Ascenseurs, plateformes techniques, accessibilité verticale et maintenance initiale.</td><td class="num">4 unités</td><td class="num">145 000 €/unité</td><td class="num">580 000 €</td></tr>
+              <tr><td>E05</td><td>Intégrateur télécom, contrôle d'accès, billetterie</td><td>Fibre, racks, réseau, wifi, tourniquets, scanners et systèmes d'exploitation.</td><td class="num">1 forfait</td><td class="num">890 000 €</td><td class="num">890 000 €</td></tr>
+
+              <tr class="group"><td colspan="6">F · LED, son et expérience digitale · 4,80 M€</td></tr>
+              <tr><td>F01</td><td>Fabricant / intégrateur de sol LED sportif</td><td>Sol LED, protections sportives, contrôle, calibrage et maintenance initiale.</td><td class="num">900 m²</td><td class="num">1 800 €/m²</td><td class="num">1 620 000 €</td></tr>
+              <tr><td>F02</td><td>Fournisseur ring LED 360° et écrans géants</td><td>Anneau publicitaire, écrans score, serveurs graphiques, supports et garanties.</td><td class="num">1 forfait</td><td class="num">1 350 000 €</td><td class="num">1 350 000 €</td></tr>
+              <tr><td>F03</td><td>Éclairagiste sportif</td><td>Éclairage de compétition, spectacle, entrées joueurs et compatibilité TV.</td><td class="num">1 forfait</td><td class="num">720 000 €</td><td class="num">720 000 €</td></tr>
+              <tr><td>F04</td><td>Sonorisation professionnelle</td><td>Enceintes, amplification, contrôle acoustique, câblage, micros et essais salle.</td><td class="num">1 forfait</td><td class="num">410 000 €</td><td class="num">410 000 €</td></tr>
+              <tr><td>F05</td><td>Control room et broadcast</td><td>Régie, caméras de base, serveurs, mixage, synchronisation LED et salle de contrôle.</td><td class="num">1 forfait</td><td class="num">700 000 €</td><td class="num">700 000 €</td></tr>
+
+              <tr class="group"><td colspan="6">G · VIP, hospitalité et commerce · 3,20 M€</td></tr>
+              <tr><td>G01</td><td>Menuiserie et fit-out premium</td><td>10 loges privées, cloisons, finitions, mobilier fixe et audiovisuel de base.</td><td class="num">10 loges</td><td class="num">125 000 €/loge</td><td class="num">1 250 000 €</td></tr>
+              <tr><td>G02</td><td>Catering contractor, cuisines, bars</td><td>Cuisines relais, bars, lounges, chambres froides, extraction et équipements service.</td><td class="num">1 forfait</td><td class="num">1 050 000 €</td><td class="num">1 050 000 €</td></tr>
+              <tr><td>G03</td><td>Fournisseur mobilier premium</td><td>Canapés, tables, chaises, comptoirs, luminaires et mobilier hospitalité.</td><td class="num">1 forfait</td><td class="num">420 000 €</td><td class="num">420 000 €</td></tr>
+              <tr><td>G04</td><td>Muséographie, retail, boutique MHB</td><td>Musée, vitrines, contenus, boutique, caisse, éclairage et expérience de marque.</td><td class="num">1 forfait</td><td class="num">480 000 €</td><td class="num">480 000 €</td></tr>
+
+              <tr class="group"><td colspan="6">H · Durabilité et énergie · 1,60 M€</td></tr>
+              <tr><td>H01</td><td>Entreprise photovoltaïque</td><td>Panneaux solaires, onduleurs, structure, câblage, raccordement et monitoring.</td><td class="num">800 kWc</td><td class="num">1 150 €/kWc</td><td class="num">920 000 €</td></tr>
+              <tr><td>H02</td><td>GTB / BMS et comptage énergétique</td><td>Gestion technique bâtiment, capteurs, compteurs et supervision des consommations.</td><td class="num">1 forfait</td><td class="num">250 000 €</td><td class="num">250 000 €</td></tr>
+              <tr><td>H03</td><td>Eau, matériaux durables, efficacité</td><td>Récupération d'eau, équipements sobres, matériaux résistants et réglages environnementaux.</td><td class="num">1 forfait</td><td class="num">430 000 €</td><td class="num">430 000 €</td></tr>
+
+              <tr class="group"><td colspan="6">I · Extérieurs, accès et sûreté · 1,60 M€</td></tr>
+              <tr><td>I01</td><td>VRD, pavage, paysagisme minimal</td><td>Accès, parvis, réseaux extérieurs, drainage, revêtements et connexion au quartier.</td><td class="num">1 forfait</td><td class="num">950 000 €</td><td class="num">950 000 €</td></tr>
+              <tr><td>I02</td><td>Sûreté électronique, CCTV, éclairage extérieur</td><td>Caméras, serveurs, éclairage périmétrique, contrôle des flux et points de surveillance.</td><td class="num">1 forfait</td><td class="num">380 000 €</td><td class="num">380 000 €</td></tr>
+              <tr><td>I03</td><td>Accessibilité PMR, wayfinding, logistique</td><td>Rampes, signalétique extérieure, quais, barrières, marquage et zones techniques.</td><td class="num">1 forfait</td><td class="num">270 000 €</td><td class="num">270 000 €</td></tr>
+
+              <tr class="group"><td colspan="6">J · Livraison, assurances, ouverture et contingence · 4,80 M€</td></tr>
+              <tr><td>J01</td><td>Assurances, garanties, certifications finales</td><td>Assurances, garanties, contrôles de réception, DOE et conformité réglementaire.</td><td class="num">1 forfait</td><td class="num">520 000 €</td><td class="num">520 000 €</td></tr>
+              <tr><td>J02</td><td>Commissioning et mise en service</td><td>Essais techniques, évacuation, calibrages, levée des réserves et réception.</td><td class="num">1 forfait</td><td class="num">430 000 €</td><td class="num">430 000 €</td></tr>
+              <tr><td>J03</td><td>Formation exploitation et événement test</td><td>Formation des équipes, simulations, réglages d'exploitation et ouverture technique.</td><td class="num">1 forfait</td><td class="num">250 000 €</td><td class="num">250 000 €</td></tr>
+              <tr><td>J04</td><td>Juridique, financier, achats et appels d'offres</td><td>Contrats, consultations, conseil financier, négociation et gestion administrative.</td><td class="num">1 forfait</td><td class="num">600 000 €</td><td class="num">600 000 €</td></tr>
+              <tr><td>J05</td><td>Réserve maître d'ouvrage / constructeur</td><td>Contingence pour inflation, adaptations, aléas techniques et arbitrages finaux.</td><td class="num">1 forfait</td><td class="num">3 000 000 €</td><td class="num">3 000 000 €</td></tr>
+              <tr class="total"><td colspan="5">TOTAL BUDGET PRÉVISIONNEL MHB SPHERE</td><td class="num">40 000 000 €</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="note">
+          <strong>Position de chef d'entreprise montpelliérain :</strong> je consulterais au moins trois entreprises
+          par lot: une nationale solide, une régionale d'Occitanie et une spécialiste technique. C'est comme cela
+          que l'on garde un vrai contrôle sur les 40 M€.
+        </div>
+      </section>
+
+      <section class="section" id="defense">
+        <div class="section-head">
+          <p class="eyebrow">Argumentaire</p>
+          <h2>Ce budget ne finance pas seulement des travaux. Il finance un outil économique.</h2>
+          <p>
+            La MHB Sphere doit être défendue comme un actif pour Montpellier: un lieu de match, d'hospitalité, de
+            sponsoring, d'événements privés, de concerts légers, de contenus et de visibilité territoriale. Le coût
+            moyen de 6 060 € par place est justifiable si chaque mètre carré est pensé pour l'exploitation.
+          </p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <span>Pour le MHB</span>
+            <h3>Plus de recettes récurrentes</h3>
+            <p>Billetterie mieux valorisée, hospitalité, partenaires, naming, LED et expériences B2B.</p>
+          </article>
+          <article class="card">
+            <span>Pour Montpellier</span>
+            <h3>Un équipement utile à la ville</h3>
+            <p>Un signal architectural, sportif et événementiel, avec une activité au-delà des soirs de match.</p>
+          </article>
+          <article class="card">
+            <span>Pour les entreprises</span>
+            <h3>Une vitrine mesurable</h3>
+            <p>Des supports visibles, des loges, des contenus, des rencontres clients et des espaces activables.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>
+        Budget prévisionnel de niveau avant-projet. Les prix sont des estimations à valider par métrés détaillés,
+        diagnostics, plans d'exécution, consultation d'entreprises et calendrier définitif. Références de contexte:
+        indices français de construction INSEE 2026 et bases professionnelles de prix bâtiment type Batiprix.
+      </p>
+      <a href="#top">Retour en haut</a>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Business plan ejecutivo de la MHB Sphere: ingresos posibles, gastos fijos, financiación y gobernanza para presentar a Montpellier, MHB e inversores."
+    />
+    <title>MHB Sphere | Business plan ejecutivo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #05070c;
+        --panel: rgba(255, 255, 255, 0.075);
+        --panel-strong: rgba(255, 255, 255, 0.12);
+        --text: #f7fbff;
+        --muted: #a8b7c7;
+        --line: rgba(255, 255, 255, 0.16);
+        --blue: #1d7dff;
+        --red: #e31b2f;
+        --green: #63e6be;
+        --max: 1180px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background:
+          linear-gradient(180deg, rgba(5, 7, 12, 0.34), #05070c 92%),
+          url("assets/render-hero.jpg") center top / 100% auto no-repeat,
+          #05070c;
+        color: var(--text);
+        font-family: Manrope, "Segoe UI", sans-serif;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1rem clamp(1rem, 4vw, 3rem);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(5, 7, 12, 0.82);
+        backdrop-filter: blur(18px);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        font-weight: 900;
+      }
+
+      .brand img {
+        max-height: 40px;
+        max-width: 116px;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: clamp(0.8rem, 2vw, 1.6rem);
+        color: rgba(247, 251, 255, 0.72);
+        font-size: 0.88rem;
+        font-weight: 800;
+      }
+
+      .hero,
+      .section,
+      .footer {
+        width: min(var(--max), calc(100% - 2rem));
+        margin-inline: auto;
+      }
+
+      .hero {
+        min-height: 92vh;
+        display: grid;
+        align-content: end;
+        padding: 8rem 0 5rem;
+      }
+
+      .eyebrow {
+        margin: 0 0 1rem;
+        color: #cce7ff;
+        font-size: 0.78rem;
+        font-weight: 900;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        text-wrap: pretty;
+      }
+
+      h1 {
+        max-width: 1040px;
+        margin: 0;
+        font-size: clamp(3.2rem, 7vw, 7.4rem);
+        line-height: 0.9;
+        letter-spacing: -0.075em;
+        text-shadow: 0 24px 80px rgba(0, 0, 0, 0.9);
+      }
+
+      .hero p:not(.eyebrow) {
+        max-width: 760px;
+        color: rgba(247, 251, 255, 0.82);
+        font-size: clamp(1.1rem, 2vw, 1.45rem);
+        line-height: 1.55;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.85rem;
+        margin-top: 1.6rem;
+      }
+
+      .button {
+        display: inline-flex;
+        min-height: 50px;
+        align-items: center;
+        justify-content: center;
+        padding: 0 1.15rem;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--text);
+        color: var(--bg);
+        font-weight: 900;
+      }
+
+      .button.secondary {
+        background: rgba(255, 255, 255, 0.08);
+        color: var(--text);
+      }
+
+      .kpis {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--line);
+        box-shadow: 0 30px 100px rgba(0, 0, 0, 0.42);
+      }
+
+      .kpis article,
+      .card,
+      .table,
+      .scenario {
+        background: rgba(9, 18, 32, 0.86);
+      }
+
+      .kpis article {
+        padding: clamp(1.2rem, 3vw, 2rem);
+      }
+
+      .kpis strong {
+        display: block;
+        font-size: clamp(1.8rem, 4vw, 3.2rem);
+        line-height: 1;
+        letter-spacing: -0.06em;
+      }
+
+      .kpis span {
+        display: block;
+        margin-top: 0.55rem;
+        color: var(--muted);
+      }
+
+      .section {
+        padding: clamp(4.5rem, 9vw, 8rem) 0;
+      }
+
+      .section-head {
+        max-width: 880px;
+        margin-bottom: 2.2rem;
+      }
+
+      h2 {
+        margin: 0;
+        font-size: clamp(2.2rem, 5vw, 5.2rem);
+        line-height: 0.98;
+        letter-spacing: -0.07em;
+      }
+
+      .section-head p,
+      .card p,
+      .scenario p,
+      .table span:nth-child(2),
+      .footer {
+        color: rgba(247, 251, 255, 0.68);
+        line-height: 1.75;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1rem;
+      }
+
+      .grid.two {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .card,
+      .scenario {
+        min-height: 210px;
+        padding: 1.35rem;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        box-shadow: 0 22px 70px rgba(0, 0, 0, 0.24);
+      }
+
+      .card span,
+      .scenario span {
+        display: block;
+        color: #cce7ff;
+        font-size: 0.78rem;
+        font-weight: 900;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .card h3,
+      .scenario strong {
+        display: block;
+        margin: 0.8rem 0 0;
+        color: var(--text);
+        font-size: 1.28rem;
+        line-height: 1.18;
+        letter-spacing: -0.035em;
+      }
+
+      .media-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 1.2rem;
+        align-items: stretch;
+      }
+
+      .media-row img,
+      .media-row video {
+        width: 100%;
+        height: 100%;
+        min-height: 460px;
+        object-fit: cover;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+      }
+
+      .table {
+        display: grid;
+        gap: 1px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--line);
+      }
+
+      .row {
+        display: grid;
+        grid-template-columns: minmax(160px, 0.78fr) minmax(260px, 1.72fr) minmax(110px, 0.42fr);
+        gap: 1rem;
+        align-items: center;
+        min-height: 76px;
+        padding: 1rem 1.2rem;
+        background: rgba(9, 18, 32, 0.92);
+      }
+
+      .row.head {
+        min-height: 56px;
+        background: rgba(255, 255, 255, 0.13);
+        color: rgba(247, 251, 255, 0.78);
+        font-size: 0.75rem;
+        font-weight: 900;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .row span:first-child {
+        font-weight: 900;
+      }
+
+      .row strong {
+        justify-self: end;
+        color: #cce7ff;
+        font-size: 1.24rem;
+        white-space: nowrap;
+      }
+
+      .row.total {
+        background:
+          linear-gradient(90deg, rgba(29, 125, 255, 0.24), rgba(227, 27, 47, 0.16)),
+          rgba(9, 18, 32, 0.96);
+      }
+
+      .scenario-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+      }
+
+      .scenario strong {
+        font-size: clamp(1.7rem, 3.2vw, 2.6rem);
+        letter-spacing: -0.06em;
+      }
+
+      .scenario.featured {
+        background:
+          linear-gradient(145deg, rgba(29, 125, 255, 0.28), rgba(227, 27, 47, 0.14)),
+          rgba(9, 18, 32, 0.94);
+      }
+
+      .callout {
+        margin-top: 2rem;
+        max-width: 900px;
+        color: var(--text);
+        font-size: clamp(1.45rem, 3vw, 2.5rem);
+        font-weight: 900;
+        line-height: 1.12;
+        letter-spacing: -0.05em;
+      }
+
+      .footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 2.5rem 0 3rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        font-size: 0.9rem;
+      }
+
+      .footer p {
+        max-width: 760px;
+        margin: 0;
+      }
+
+      .footer a {
+        color: #cce7ff;
+      }
+
+      @media (max-width: 900px) {
+        .nav-links {
+          display: none;
+        }
+
+        .kpis,
+        .grid,
+        .grid.two,
+        .media-row,
+        .scenario-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .row {
+          grid-template-columns: minmax(140px, 0.8fr) minmax(200px, 1.4fr) minmax(90px, 0.4fr);
+        }
+      }
+
+      @media (max-width: 640px) {
+        .hero {
+          min-height: 86vh;
+          padding-top: 6rem;
+        }
+
+        .kpis,
+        .grid,
+        .grid.two,
+        .media-row,
+        .scenario-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .row,
+        .row.head {
+          grid-template-columns: 1fr;
+          align-items: start;
+        }
+
+        .row.head span:nth-child(2),
+        .row.head span:last-child {
+          display: none;
+        }
+
+        .row strong {
+          justify-self: start;
+        }
+
+        .button {
+          width: 100%;
+        }
+
+        .footer {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="nav">
+      <a class="brand" href="#top" aria-label="MHB Sphere">
+        <img src="assets/logo-header-etoiles.png" alt="Montpellier Handball" />
+        <span>MHB Sphere</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#ingresos">Ingresos</a>
+        <a href="#gastos">Gastos</a>
+        <a href="#financiacion">Financiación</a>
+        <a href="#decision">Decisión</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <p class="eyebrow">Business plan ejecutivo</p>
+        <h1>MHB Sphere: un estadio que genera ingresos todo el año</h1>
+        <p>
+          Una propuesta financiable entre ciudad, región y empresas privadas para transformar el balonmano de
+          Montpellier en una plataforma deportiva, empresarial y cultural.
+        </p>
+        <div class="actions">
+          <a class="button" href="#resumen">Ver resumen</a>
+          <a class="button secondary" href="#gastos">Ver gastos fijos</a>
+        </div>
+      </section>
+
+      <section class="section" id="resumen">
+        <div class="kpis">
+          <article><strong>6.600</strong><span>plazas objetivo</span></article>
+          <article><strong>54 M€</strong><span>CAPEX (inversión de construcción) base estimado</span></article>
+          <article><strong>13,4 M€</strong><span>ingresos anuales base</span></article>
+          <article><strong>3,3 M€</strong><span>EBITDA (beneficio operativo antes de intereses, impuestos, depreciación y amortización) base</span></article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <p class="eyebrow">Tesis CEO (director general)</p>
+          <h2>No construir solo un estadio. Construir un activo económico.</h2>
+          <p>
+            El proyecto debe presentarse como una inversión pública con retorno territorial y una explotación
+            privada-profesional capaz de reducir la dependencia de subvenciones. La clave es aumentar capacidad,
+            hospitalidad, calendario anual y valor comercial para empresas.
+          </p>
+        </div>
+        <div class="grid">
+          <article class="card"><span>01</span><h3>Para el alcalde</h3><p>Equipamiento icónico, sostenible, utilizable por la ciudad y generador de actividad local.</p></article>
+          <article class="card"><span>02</span><h3>Para el MHB (Montpellier Handball)</h3><p>Más ingresos recurrentes, mayor poder comercial y una casa alineada con la ambición europea.</p></article>
+          <article class="card"><span>03</span><h3>Para la región</h3><p>Polo de innovación deportiva y eventos en Occitanie, conectado a turismo, formación y empresas.</p></article>
+          <article class="card"><span>04</span><h3>Para privados</h3><p>Naming, palcos, LED (pantallas digitales de alta visibilidad), B2B (relaciones empresa a empresa), contenidos y hospitalidad con una marca deportiva de prestigio.</p></article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="media-row">
+          <img src="assets/render-premium.jpg" alt="Palco premium de la MHB Sphere" />
+          <video muted playsinline loop autoplay poster="assets/render-led.jpg">
+            <source src="assets/vip-lounges.mp4" type="video/mp4" />
+          </video>
+        </div>
+      </section>
+
+      <section class="section" id="base-mhb">
+        <div class="section-head">
+          <p class="eyebrow">Base MHB (Montpellier Handball) observada</p>
+          <h2>Lo que el club ya vende hoy: tickets, abonos, VIP (experiencias premium) y partners.</h2>
+          <p>
+            Estos datos vienen de fuentes públicas del MHB (Montpellier Handball) y de la billetterie consultada el 1 de mayo de 2026.
+            No son todavía cifras internas de facturación; son precios y productos visibles para construir una
+            hipótesis más seria.
+          </p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <span>Ticketing público FDI Stadium (estadio actual patrocinado por FDI)</span>
+            <h3>15 € · 20 € · 25 €</h3>
+            <p>MHB (Montpellier Handball)/Cesson y MHB (Montpellier Handball)/Toulouse muestran C3 (categoría 3), C2 (categoría 2) y C1 (categoría 1) a esos precios, con tarifa -12 años a 10 €.</p>
+          </article>
+          <article class="card">
+            <span>Partido en Sud de France Arena</span>
+            <h3>15 € · 20 € · 30 €</h3>
+            <p>MHB (Montpellier Handball)/Nîmes aparece con C3 (categoría 3) a 15 €, C2 (categoría 2) a 20 € y C1 (categoría 1) a 30 €, más tarifa -12 años a 10 € en C2 (categoría 2) y C3 (categoría 3).</p>
+          </article>
+          <article class="card">
+            <span>Abonnement 2025-2026</span>
+            <h3>20 partidos incluidos</h3>
+            <p>El MHB (Montpellier Handball) comunica abonos con partidos de Liqui Moly Starligue y competición europea, más ventajas para MHB Féminin y N1 (Nationale 1).</p>
+          </article>
+          <article class="card">
+            <span>Partner y Business Club</span>
+            <h3>170 empresas</h3>
+            <p>La oferta MHB (Montpellier Handball) incluye notoriedad, activación digital, relaciones públicas, B2B (relaciones empresa a empresa), eventos reservados y operaciones a medida.</p>
+          </article>
+        </div>
+        <p class="callout">Conclusión: el ticketing actual está en una banda pública de 15-30 €. Para el estadio nuevo, el modelo debe justificar el salto por capacidad, ocupación, mix premium y eventos.</p>
+      </section>
+
+      <section class="section" id="ingresos">
+        <div class="section-head">
+          <p class="eyebrow">Ingresos posibles</p>
+          <h2>Modelo anual de ingresos: escenario base.</h2>
+          <p>
+            Estimación de explotación estabilizada a partir del tercer año completo. El ticket medio del modelo se
+            apoya en precios públicos MHB (Montpellier Handball) de 15-30 €, pero sigue siendo una hipótesis para la nueva arena.
+          </p>
+        </div>
+        <div class="table" role="table" aria-label="Ingresos anuales estimados">
+          <div class="row head"><span>Fuente</span><span>Hipótesis</span><span>Ingreso anual</span></div>
+          <div class="row"><span>Ticketing MHB (Montpellier Handball)</span><span>Ingresos modelizados sin doble conteo: entradas partido a partido + parte proporcional de abonos; ticket medio neto 22 €</span><strong>3,85 M€</strong></div>
+          <div class="row"><span>Abonos y membresías</span><span>Base pública MHB (Montpellier Handball): abonos de 20 partidos; modelo nuevo: 2.500 abonados incluidos en el cálculo de ticketing y monetizados también por beneficios business/familia</span><strong>1,20 M€</strong></div>
+          <div class="row"><span>Palcos y hospitalidad</span><span>12 palcos, asientos business, salones B2B (relaciones empresa a empresa), catering premium y paquetes de temporada</span><strong>3,20 M€</strong></div>
+          <div class="row"><span>Naming principal</span><span>Contrato multianual estadio o co-naming con marca regional/nacional</span><strong>1,20 M€</strong></div>
+          <div class="row"><span>LED (pantallas digitales) ring, sol LED (pantalla digital de suelo) y pantallas</span><span>Inventario digital LED (pantallas digitales): presencia 360°, replay, entrada de jugadores y tiempos muertos</span><strong>1,10 M€</strong></div>
+          <div class="row"><span>Eventos externos</span><span>45 fechas: conciertos medianos, e-sport, galas, deporte amateur y convenciones</span><strong>1,40 M€</strong></div>
+          <div class="row"><span>MHB Events (brazo de eventos del club) B2B (relaciones empresa a empresa)</span><span>MHB Events (brazo de eventos del club) para B2B (relaciones empresa a empresa): seminarios, lanzamientos de producto, team building y comidas empresariales</span><strong>1,00 M€</strong></div>
+          <div class="row"><span>Food, beverage, retail</span><span>Margen neto sobre restauración, merchandising, tienda, días de partido y eventos</span><strong>0,90 M€</strong></div>
+          <div class="row"><span>Museo, tours y comunidad</span><span>Visitas, colegios, turismo deportivo, aniversarios y experiencias con jugadores</span><strong>0,45 M€</strong></div>
+          <div class="row total"><span>Total ingresos base</span><span>Antes de reparto contractual con organizadores y proveedores</span><strong>13,4 M€</strong></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <p class="eyebrow">Validación financiera</p>
+          <h2>Convertir la visión en un modelo defendible.</h2>
+          <p>
+            Para alcalde, MHB (Montpellier Handball) e inversores, la cifra final importa menos que la trazabilidad:
+            cada ingreso debe poder explicarse por volumen, precio, margen y tasa de venta.
+          </p>
+        </div>
+        <div class="table" role="table" aria-label="Drivers financieros a validar">
+          <div class="row head"><span>Driver</span><span>Fórmula de validación</span><span>Uso</span></div>
+          <div class="row"><span>Matchday</span><span>Asistencias pagadas x ticket medio neto x partidos, separando abonos de entradas partido a partido</span><strong>Ingresos club</strong></div>
+          <div class="row"><span>Hospitalidad</span><span>Palcos x precio anual + asientos business x precio anual + VIP (experiencias premium) one-shot x partidos</span><strong>Ingresos premium</strong></div>
+          <div class="row"><span>Eventos</span><span>Número de fechas x margen neto medio por evento, con cartas de intención antes del go/no-go</span><strong>Ingresos venue</strong></div>
+          <div class="row"><span>F&B / retail</span><span>Asistencia total x margen neto por espectador en restauración, bebidas, merchandising y tienda</span><strong>Margen operativo</strong></div>
+          <div class="row"><span>DSCR (Debt Service Coverage Ratio: cobertura del servicio de deuda)</span><span>DSCR (Debt Service Coverage Ratio: cobertura del servicio de deuda) = EBITDA (beneficio operativo antes de intereses, impuestos, depreciación y amortización) / servicio anual de deuda</span><strong>Bancabilidad</strong></div>
+        </div>
+      </section>
+
+      <section class="section" id="gastos">
+        <div class="section-head">
+          <p class="eyebrow">Gastos fijos</p>
+          <h2>El estadio necesita una empresa operadora, no solo mantenimiento.</h2>
+          <p>
+            Para que la arena funcione, necesita equipo estable, contratos técnicos, seguridad, energía, ventas,
+            producción de eventos y control financiero.
+          </p>
+        </div>
+        <div class="grid">
+          <article class="card"><span>Dirección general y finanzas</span><h3>5 FTE (empleos equivalentes a tiempo completo) · 520 k€</h3><p>CEO (director general) arena, CFO (director financiero)/controller, legal/admin, coordinación institucional, assistant direction.</p></article>
+          <article class="card"><span>Operaciones y venue management</span><h3>8 FTE (empleos equivalentes a tiempo completo) · 560 k€</h3><p>Planificación de eventos, relaciones promotores, logística, accesos y back-office.</p></article>
+          <article class="card"><span>Técnica y mantenimiento</span><h3>7 FTE (empleos equivalentes a tiempo completo) · 490 k€</h3><p>Jefe técnico, electricidad, HVAC (calefacción, ventilación y aire acondicionado), LED (pantallas digitales) floor, sonido, IT (tecnología informática) venue y mantenimiento preventivo.</p></article>
+          <article class="card"><span>Ventas y hospitalidad</span><h3>6 FTE (empleos equivalentes a tiempo completo) · 480 k€</h3><p>B2B (relaciones empresa a empresa), gestores de cuentas, asientos premium, palcos, CRM (gestión de relación con clientes) de socios y activaciones.</p></article>
+          <article class="card"><span>Ticketing y fan experience</span><h3>4 FTE (empleos equivalentes a tiempo completo) · 260 k€</h3><p>Abonos, pricing dinámico, datos de fans, servicio cliente y campañas.</p></article>
+          <article class="card"><span>Producción de eventos</span><h3>5 FTE (empleos equivalentes a tiempo completo) · 350 k€</h3><p>Dirección de show, contenido LED (pantallas digitales), protocolo, coordinación de artistas y montaje.</p></article>
+          <article class="card"><span>Seguridad permanente</span><h3>3 FTE (empleos equivalentes a tiempo completo) · 180 k€</h3><p>Responsable de seguridad, SSIAP (Service de Sécurité Incendie et d’Assistance à Personnes: seguridad contra incendios y asistencia a personas), planes de emergencia y coordinación pública.</p></article>
+          <article class="card"><span>Limpieza y administración</span><h3>9 FTE (empleos equivalentes a tiempo completo) · 530 k€</h3><p>Supervisión limpieza, compras, HR (recursos humanos), contabilidad, recepción y facility services.</p></article>
+        </div>
+
+        <div class="table" role="table" aria-label="Gastos fijos no salariales" style="margin-top: 1rem">
+          <div class="row head"><span>Gasto fijo</span><span>Qué cubre</span><span>Coste anual</span></div>
+          <div class="row"><span>Energía, agua, climatización</span><span>Electricidad, HVAC (calefacción, ventilación y aire acondicionado), agua y picos de evento, compensado parcialmente por solar</span><strong>700 k€</strong></div>
+          <div class="row"><span>Mantenimiento técnico</span><span>Ascensores, HVAC (calefacción, ventilación y aire acondicionado), LED (pantallas digitales), sonido, pantallas, incendios y superficies deportivas</span><strong>900 k€</strong></div>
+          <div class="row"><span>Seguros y compliance</span><span>RC (responsabilidad civil), multirriesgo, seguridad público, controles técnicos y certificaciones</span><strong>590 k€</strong></div>
+          <div class="row"><span>IT y ticketing</span><span>IT (tecnología informática), software venue, WiFi público, CRM (gestión de relación con clientes), control accesos, cashless y ciberseguridad</span><strong>280 k€</strong></div>
+          <div class="row"><span>Marketing y contenidos</span><span>Campañas B2B/B2C (empresa a empresa / empresa a consumidor), audiovisual, diseño, prensa y community</span><strong>450 k€</strong></div>
+          <div class="row"><span>Limpieza base y residuos</span><span>Contratos mínimos, higiene y preparación fuera de evento</span><strong>250 k€</strong></div>
+          <div class="row"><span>Renovación de equipos</span><span>Reserva anual para butacas, LED (pantallas digitales), mobiliario, cocina y maquinaria</span><strong>600 k€</strong></div>
+          <div class="row"><span>Honorarios y estructura</span><span>Legal, contable, concesión, consultoría, relación promotores y permisos</span><strong>160 k€</strong></div>
+          <div class="row total"><span>Total gastos fijos</span><span>Personal 3,37 M€ + estructura fija no salarial 3,93 M€</span><strong>7,3 M€</strong></div>
+        </div>
+        <p class="callout">Con costes variables de evento estimados en 2,8 M€, el OPEX (gastos operativos) total base llega a 10,1 M€ y deja un EBITDA (beneficio operativo antes de intereses, impuestos, depreciación y amortización) de 3,3 M€.</p>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <p class="eyebrow">Escenarios</p>
+          <h2>Mostrar prudencia, no solo optimismo.</h2>
+        </div>
+        <div class="scenario-grid">
+          <article class="scenario"><span>Conservador</span><strong>1,1 M€ EBITDA (beneficio operativo)</strong><p>11,0 M€ ingresos · 9,9 M€ OPEX (gastos operativos). Menos eventos, naming moderado, ocupación media de 72%.</p></article>
+          <article class="scenario featured"><span>Base</span><strong>3,3 M€ EBITDA (beneficio operativo)</strong><p>13,4 M€ ingresos · 10,1 M€ OPEX (gastos operativos). 32 partidos MHB (Montpellier Handball), 45 eventos externos, hospitalidad vendida al 80%.</p></article>
+          <article class="scenario"><span>Ambicioso</span><strong>5,4 M€ EBITDA (beneficio operativo)</strong><p>16,3 M€ ingresos · 10,9 M€ OPEX (gastos operativos). Calendario fuerte, naming premium, más B2B (relaciones empresa a empresa) y mejor ticket yield.</p></article>
+        </div>
+      </section>
+
+      <section class="section" id="impacto">
+        <div class="section-head">
+          <p class="eyebrow">Impacto territorial</p>
+          <h2>La ciudad no financia solo un estadio: invierte en un equipamiento metropolitano.</h2>
+          <p>
+            El argumento público debe ser claro: propiedad y control público, explotación profesional, usos sociales
+            garantizados y retorno medible para Montpellier y la región Occitanie.
+          </p>
+        </div>
+        <div class="grid">
+          <article class="card"><span>Empleo</span><h3>40-55 empleos directos</h3><p>Operación estable más empleo de evento en seguridad, limpieza, catering, técnica, recepción y audiovisual.</p></article>
+          <article class="card"><span>Uso social</span><h3>30-50 días públicos</h3><p>Escuelas, clubes amateurs, handball femenino, deporte adaptado, barrios prioritarios y eventos municipales.</p></article>
+          <article class="card"><span>Economía local</span><h3>Proveedores y turismo</h3><p>Hoteles, restaurantes, transporte, comercios, prestadores técnicos y turismo deportivo/de negocios.</p></article>
+          <article class="card"><span>Sobriedad</span><h3>Reporting anual</h3><p>Producción solar, movilidad pública, consumo por m², residuos, agua y porcentaje de proveedores locales.</p></article>
+        </div>
+      </section>
+
+      <section class="section" id="financiacion">
+        <div class="section-head">
+          <p class="eyebrow">Financiación sugerida</p>
+          <h2>Una estructura mixta que reparte riesgo y alinea intereses.</h2>
+        </div>
+        <div class="grid two">
+          <article class="card"><span>Ciudad de Montpellier</span><h3>22 M€</h3><p>Propiedad pública, impacto urbano, deporte para todos, equipamiento municipal y legado territorial.</p></article>
+          <article class="card"><span>Región Occitanie</span><h3>12 M€</h3><p>Innovación, turismo, empleo local, formación, eventos regionales y transición energética.</p></article>
+          <article class="card"><span>Empresas privadas</span><h3>20 M€</h3><p>Naming, palcos fundadores, derechos comerciales, sponsors tecnológicos, restauración y deuda privada.</p></article>
+          <article class="card"><span>Total base</span><h3>54 M€</h3><p>Presupuesto inicial a refinar en fase 1 con arquitectos, ingeniería, operador y precomercialización.</p></article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <p class="eyebrow">Gobernanza</p>
+          <h2>Roles necesarios para crear, vender y mantener la MHB Sphere.</h2>
+        </div>
+        <div class="grid">
+          <article class="card"><span>Presidente del proyecto</span><h3>Confianza institucional</h3><p>Relación política, visión, alcalde, región, MHB (Montpellier Handball) e inversores.</p></article>
+          <article class="card"><span>CEO Arena</span><h3>P&L (profit and loss: cuenta de resultados) y ejecución</h3><p>Ingresos, gastos, contratación, calendario, acuerdos comerciales y control.</p></article>
+          <article class="card"><span>Director comercial</span><h3>Ventas premium</h3><p>Naming, sponsors, palcos, hospitalidad, CRM (gestión de relación con clientes) empresas y paquetización.</p></article>
+          <article class="card"><span>Director operaciones</span><h3>Calidad diaria</h3><p>Seguridad, mantenimiento, eventos, proveedores, limpieza y accesos.</p></article>
+        </div>
+      </section>
+
+      <section class="section" id="decision">
+        <div class="section-head">
+          <p class="eyebrow">Decisión a pedir</p>
+          <h2>Proponer una fase 1 profesional de 120 días.</h2>
+          <p>
+            La reunión no debe pedir “aprobar todo”. Debe pedir autorización para factibilidad, precomercialización
+            y encuadre público-privado.
+          </p>
+        </div>
+        <div class="grid">
+          <article class="card"><span>30 días</span><h3>Sitio y CAPEX (inversión de construcción)</h3><p>Validar capacidad, restricciones técnicas, costes y calendario.</p></article>
+          <article class="card"><span>60 días</span><h3>Mercado privado</h3><p>Testar naming, palcos fundadores y socios tecnológicos.</p></article>
+          <article class="card"><span>90 días</span><h3>Modelo jurídico</h3><p>Concesión, SPL (Société Publique Locale: sociedad pública local), SEMOP (Société d’Économie Mixte à Opération Unique: sociedad mixta para una operación específica) u operador privado.</p></article>
+          <article class="card"><span>120 días</span><h3>Go / no-go (avanzar o detener)</h3><p>Presentar cartas de intención, presupuesto refinado y plan de gobernanza.</p></article>
+        </div>
+        <p class="callout">Montpellier puede tener la arena de balonmano más innovadora de Francia si la ciudad, el club y los privados entran con reglas claras.</p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>
+        MHB Sphere · Business plan conceptual. Fuentes de contexto:
+        <a href="https://www.montpellierhandball.com/fr/venir-au-match/venir-au-fdi-stadium">MHB (Montpellier Handball) FDI Stadium (estadio actual patrocinado por FDI)</a>,
+        <a href="https://billetterie.montpellierhandball.com/">billetterie MHB (Montpellier Handball) consultada el 01/05/2026</a>,
+        <a href="https://www.montpellierhandball.com/fr/supporter-le-club">supporter le club</a>,
+        <a href="https://www.montpellierhandball.com/fr/partenaires/devenir-partenaire">devenir partenaire</a>,
+        <a href="https://mhb-events.com/">MHB Events (brazo de eventos del club)</a>,
+        <a href="https://iavm.org/wp-content/uploads/2023/10/IAVMArenasPerformanceReportingHandbook_07302023.pdf">IAVM (International Association of Venue Managers) arena reporting</a>.
+      </p>
+      <a href="#top">Volver arriba</a>
+    </footer>
+  </body>
+</html>
