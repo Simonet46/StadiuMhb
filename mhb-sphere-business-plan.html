@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="es">
+<html lang="fr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Business plan ejecutivo de la MHB Sphere: ingresos posibles, gastos fijos, financiación y gobernanza para presentar a Montpellier, MHB e inversores."
+      content="Business plan exécutif de la MHB Sphere : recettes, coûts fixes, financement avec 50% Montpellier Méditerranée Métropole, programmation événementielle et gouvernance."
     />
-    <title>MHB Sphere | Business plan ejecutivo</title>
+    <title>MHB Sphere | Business plan exécutif</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -83,6 +83,26 @@
         color: rgba(247, 251, 255, 0.72);
         font-size: 0.88rem;
         font-weight: 800;
+      }
+
+      .nav-tools {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .lang-link {
+        display: inline-flex;
+        min-height: 34px;
+        align-items: center;
+        justify-content: center;
+        padding: 0 0.8rem;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.07);
+        color: rgba(247, 251, 255, 0.82);
+        font-size: 0.78rem;
+        font-weight: 900;
       }
 
       .hero,
@@ -226,6 +246,10 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
+      .grid.three {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
       .card,
       .scenario {
         min-height: 210px;
@@ -253,6 +277,26 @@
         font-size: 1.28rem;
         line-height: 1.18;
         letter-spacing: -0.035em;
+      }
+
+      .link-card {
+        position: relative;
+        transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      }
+
+      .link-card:hover {
+        transform: translateY(-3px);
+        border-color: rgba(204, 231, 255, 0.42);
+        background: rgba(14, 28, 48, 0.94);
+      }
+
+      .link-card::after {
+        content: "→";
+        position: absolute;
+        right: 1.15rem;
+        top: 1rem;
+        color: var(--cyan);
+        font-weight: 900;
       }
 
       .media-row {
@@ -345,6 +389,33 @@
         letter-spacing: -0.05em;
       }
 
+      .split-panel {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 1rem;
+      }
+
+      .language-panel {
+        padding: clamp(1.4rem, 3vw, 2.2rem);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background:
+          linear-gradient(145deg, rgba(29, 125, 255, 0.16), rgba(227, 27, 47, 0.1)),
+          rgba(9, 18, 32, 0.9);
+      }
+
+      .language-panel h3 {
+        margin: 0;
+        font-size: clamp(1.5rem, 3vw, 2.4rem);
+        line-height: 1;
+        letter-spacing: -0.055em;
+      }
+
+      .language-panel p {
+        color: rgba(247, 251, 255, 0.72);
+        line-height: 1.75;
+      }
+
       .footer {
         display: flex;
         justify-content: space-between;
@@ -371,8 +442,10 @@
         .kpis,
         .grid,
         .grid.two,
+        .grid.three,
         .media-row,
-        .scenario-grid {
+        .scenario-grid,
+        .split-panel {
           grid-template-columns: repeat(2, minmax(0, 1fr));
         }
 
@@ -390,8 +463,10 @@
         .kpis,
         .grid,
         .grid.two,
+        .grid.three,
         .media-row,
-        .scenario-grid {
+        .scenario-grid,
+        .split-panel {
           grid-template-columns: 1fr;
         }
 
@@ -427,40 +502,156 @@
         <span>MHB Sphere</span>
       </a>
       <nav class="nav-links">
-        <a href="#ingresos">Ingresos</a>
-        <a href="#gastos">Gastos</a>
-        <a href="#financiacion">Financiación</a>
-        <a href="#decision">Decisión</a>
+        <a href="#dossier">Dossier</a>
+        <a href="#ingresos">Recettes</a>
+        <a href="#gastos">Coûts</a>
+        <a href="#eventos">Événements</a>
+        <a href="#financiacion">Financement</a>
+        <a href="#decision">Décision</a>
       </nav>
+      <div class="nav-tools" aria-label="Idiomas">
+        <a class="lang-link" href="#top">FR</a>
+        <a class="lang-link" href="#espanol">ES</a>
+      </div>
     </header>
 
     <main id="top">
       <section class="hero">
-        <p class="eyebrow">Business plan ejecutivo</p>
-        <h1>MHB Sphere: un estadio que genera ingresos todo el año</h1>
+        <p class="eyebrow">Business plan exécutif</p>
+        <h1>MHB Sphere : une arena qui génère des revenus toute l’année</h1>
         <p>
-          Una propuesta financiable entre ciudad, región y empresas privadas para transformar el balonmano de
-          Montpellier en una plataforma deportiva, empresarial y cultural.
+          Un projet finançable avec 50% portés par Montpellier Méditerranée Métropole, puis un solde partagé
+          entre Région Occitanie et partenaires privés.
         </p>
         <div class="actions">
-          <a class="button" href="#resumen">Ver resumen</a>
-          <a class="button secondary" href="#gastos">Ver gastos fijos</a>
+          <a class="button" href="#resumen">Voir la synthèse</a>
+          <a class="button secondary" href="#espanol">Ver apoyo en español</a>
         </div>
       </section>
 
       <section class="section" id="resumen">
         <div class="kpis">
-          <article><strong>6.600</strong><span>plazas objetivo</span></article>
-          <article><strong>54 M€</strong><span>CAPEX (inversión de construcción) base estimado</span></article>
-          <article><strong>13,4 M€</strong><span>ingresos anuales base</span></article>
-          <article><strong>3,3 M€</strong><span>EBITDA (beneficio operativo antes de intereses, impuestos, depreciación y amortización) base</span></article>
+          <article><strong>6.600</strong><span>places cible</span></article>
+          <article><strong>50%</strong><span>Montpellier Méditerranée Métropole</span></article>
+          <article><strong>13,4 M€</strong><span>recettes annuelles estimées · scénario base</span></article>
+          <article><strong>3,3 M€</strong><span>EBITDA (résultat opérationnel avant intérêts, impôts, dépréciation et amortissement) base</span></article>
+        </div>
+      </section>
+
+      <section class="section" id="dossier">
+        <div class="section-head">
+          <p class="eyebrow">Dossier navigable</p>
+          <h2>Une landing prête pour répondre aux questions difficiles.</h2>
+          <p>
+            Pour la réunion de demain, il faut pouvoir passer vite entre trois sujets : pourquoi le projet coûte
+            54 M€, comment il génère des recettes, et quels événements il peut accueillir toute l’année.
+          </p>
+        </div>
+        <div class="grid three">
+          <a class="card link-card" href="#gastos">
+            <span>01 · Justification des coûts</span>
+            <h3>Équipe, énergie, sécurité, maintenance et exploitation.</h3>
+            <p>Explique pourquoi l’arena nécessite une société d’exploitation professionnelle, pas seulement un bâtiment.</p>
+          </a>
+          <a class="card link-card" href="#ingresos">
+            <span>02 · Recettes possibles</span>
+            <h3>Billetterie, hospitalités, naming, LED, événements et retail.</h3>
+            <p>Sépare les données MHB observées des hypothèses modélisées pour la nouvelle arena.</p>
+          </a>
+          <a class="card link-card" href="#eventos">
+            <span>03 · Plan événementiel</span>
+            <h3>Calendrier annuel et usages possibles de la MHB Sphere.</h3>
+            <p>Démontre que le modèle ne dépend pas uniquement des matchs du MHB.</p>
+          </a>
+          <a class="card link-card" href="#financiacion">
+            <span>04 · Structure de financement</span>
+            <h3>50% Métropole, solde Région + privé.</h3>
+            <p>Montpellier Méditerranée Métropole comme pilier public principal ; Région Occitanie et entreprises privées en complément.</p>
+          </a>
+          <a class="card link-card" href="mhb-sphere-presupuesto-40m.html">
+            <span>05 · Anexo presupuesto ES</span>
+            <h3>Detalle presupuestario en español.</h3>
+            <p>Anexo técnico existente; debe recalibrarse de 40 M€ a 54 M€ si se usa en la reunión.</p>
+          </a>
+          <a class="card link-card" href="mhb-sphere-budget-40m-fr.html">
+            <span>06 · Annexe budget FR</span>
+            <h3>Détail budgétaire en français.</h3>
+            <p>Annexe technique existante ; à recalibrer de 40 M€ à 54 M€ si elle est utilisée demain.</p>
+          </a>
+        </div>
+      </section>
+
+      <section class="section" id="francais">
+        <div class="section-head">
+          <p class="eyebrow">Version française · synthèse</p>
+          <h2>MHB Sphere : un équipement métropolitain, pas seulement une salle de handball.</h2>
+          <p>
+            Le projet peut être présenté comme un actif public-privé : 50% porté par Montpellier Méditerranée
+            Métropole, avec un solde réparti entre Région Occitanie et entreprises privées via naming,
+            hospitalités, droits commerciaux et partenaires. Montpellier Méditerranée Métropole se situe dans
+            le département de l’Hérault, au sein de la Région Occitanie.
+          </p>
+        </div>
+        <div class="split-panel">
+          <article class="language-panel">
+            <p class="eyebrow">Message pour les élus</p>
+            <h3>Investir dans un outil de territoire.</h3>
+            <p>
+              La Métropole ne finance pas uniquement le club : elle crée un équipement utilisable
+              toute l’année, avec emplois directs, programmation économique, journées citoyennes, événements
+              scolaires, sport amateur, tourisme d’affaires et reporting environnemental.
+            </p>
+            <div class="actions">
+              <a class="button" href="#impacto">Voir l’impact territorial</a>
+            </div>
+          </article>
+          <article class="language-panel">
+            <p class="eyebrow">Message pour les investisseurs</p>
+            <h3>Monétiser une audience premium.</h3>
+            <p>
+              Le bloc privé finance la valeur commerciale : naming, loges, hospitalités, contenus LED, événements
+              B2B, restauration, merchandising et services. L’objectif est de réduire le risque public par une
+              précommercialisation avant le go / no-go.
+            </p>
+            <div class="actions">
+              <a class="button secondary" href="#ingresos">Voir les recettes</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="espanol">
+        <div class="section-head">
+          <p class="eyebrow">Apoyo en español</p>
+          <h2>Lectura rápida si necesitas volver al argumento en español.</h2>
+          <p>
+            La fórmula institucional correcta es: Montpellier Méditerranée Métropole, que está en el departamento
+            de Hérault, dentro de la Région Occitanie. Por eso no conviene decir “Métropole de Occitanie”.
+          </p>
+        </div>
+        <div class="grid three">
+          <article class="card">
+            <span>Quién pone el 50%</span>
+            <h3>Montpellier Méditerranée Métropole</h3>
+            <p>La Métropole es la intercomunalidad de Montpellier; Hérault es el departamento; Occitanie es la región.</p>
+          </article>
+          <article class="card">
+            <span>Qué defendemos</span>
+            <h3>Un equipamiento metropolitano</h3>
+            <p>No es solo un estadio del MHB: es una arena para deporte, empresas, eventos ciudadanos, turismo y formación.</p>
+          </article>
+          <article class="card">
+            <span>Presupuesto base</span>
+            <h3>54 M€</h3>
+            <p>27 M€ de Montpellier Méditerranée Métropole; el resto se completa con Région Occitanie y privados.</p>
+          </article>
         </div>
       </section>
 
       <section class="section">
         <div class="section-head">
-          <p class="eyebrow">Tesis CEO (director general)</p>
-          <h2>No construir solo un estadio. Construir un activo económico.</h2>
+          <p class="eyebrow">Thèse CEO (directeur général) · Tesis CEO</p>
+          <h2>Ne pas construire seulement une salle. Construire un actif économique.</h2>
           <p>
             El proyecto debe presentarse como una inversión pública con retorno territorial y una explotación
             privada-profesional capaz de reducir la dependencia de subvenciones. La clave es aumentar capacidad,
@@ -468,10 +659,10 @@
           </p>
         </div>
         <div class="grid">
-          <article class="card"><span>01</span><h3>Para el alcalde</h3><p>Equipamiento icónico, sostenible, utilizable por la ciudad y generador de actividad local.</p></article>
-          <article class="card"><span>02</span><h3>Para el MHB (Montpellier Handball)</h3><p>Más ingresos recurrentes, mayor poder comercial y una casa alineada con la ambición europea.</p></article>
-          <article class="card"><span>03</span><h3>Para la región</h3><p>Polo de innovación deportiva y eventos en Occitanie, conectado a turismo, formación y empresas.</p></article>
-          <article class="card"><span>04</span><h3>Para privados</h3><p>Naming, palcos, LED (pantallas digitales de alta visibilidad), B2B (relaciones empresa a empresa), contenidos y hospitalidad con una marca deportiva de prestigio.</p></article>
+          <article class="card"><span>01</span><h3>Pour le maire</h3><p>Un équipement iconique, durable, utilisable par la ville et générateur d’activité locale.</p></article>
+          <article class="card"><span>02</span><h3>Pour le MHB (Montpellier Handball)</h3><p>Plus de revenus récurrents, plus de puissance commerciale et une maison alignée avec l’ambition européenne.</p></article>
+          <article class="card"><span>03</span><h3>Pour la Région</h3><p>Un pôle d’innovation sportive et événementielle en Occitanie, relié au tourisme, à la formation et aux entreprises.</p></article>
+          <article class="card"><span>04</span><h3>Pour les privés</h3><p>Naming, loges, LED (écrans numériques), B2B (relations entreprise à entreprise), contenus et hospitalités.</p></article>
         </div>
       </section>
 
@@ -486,8 +677,8 @@
 
       <section class="section" id="base-mhb">
         <div class="section-head">
-          <p class="eyebrow">Base MHB (Montpellier Handball) observada</p>
-          <h2>Lo que el club ya vende hoy: tickets, abonos, VIP (experiencias premium) y partners.</h2>
+          <p class="eyebrow">Base MHB (Montpellier Handball) observée</p>
+          <h2>Ce que le club vend déjà aujourd’hui : billets, abonnements, VIP (expériences premium) et partenaires.</h2>
           <p>
             Estos datos vienen de fuentes públicas del MHB (Montpellier Handball) y de la billetterie consultada el 1 de mayo de 2026.
             No son todavía cifras internas de facturación; son precios y productos visibles para construir una
@@ -521,20 +712,20 @@
 
       <section class="section" id="ingresos">
         <div class="section-head">
-          <p class="eyebrow">Ingresos posibles</p>
-          <h2>Modelo anual de ingresos: escenario base.</h2>
+          <p class="eyebrow">Recettes possibles · Ingresos posibles</p>
+          <h2>Modèle annuel de recettes : scénario base.</h2>
           <p>
             Estimación de explotación estabilizada a partir del tercer año completo. El ticket medio del modelo se
             apoya en precios públicos MHB (Montpellier Handball) de 15-30 €, pero sigue siendo una hipótesis para la nueva arena.
           </p>
         </div>
         <div class="table" role="table" aria-label="Ingresos anuales estimados">
-          <div class="row head"><span>Fuente</span><span>Hipótesis</span><span>Ingreso anual</span></div>
+          <div class="row head"><span>Source</span><span>Hypothèse</span><span>Recette annuelle</span></div>
           <div class="row"><span>Ticketing MHB (Montpellier Handball)</span><span>Ingresos modelizados sin doble conteo: entradas partido a partido + parte proporcional de abonos; ticket medio neto 22 €</span><strong>3,85 M€</strong></div>
           <div class="row"><span>Abonos y membresías</span><span>Base pública MHB (Montpellier Handball): abonos de 20 partidos; modelo nuevo: 2.500 abonados incluidos en el cálculo de ticketing y monetizados también por beneficios business/familia</span><strong>1,20 M€</strong></div>
           <div class="row"><span>Palcos y hospitalidad</span><span>12 palcos, asientos business, salones B2B (relaciones empresa a empresa), catering premium y paquetes de temporada</span><strong>3,20 M€</strong></div>
           <div class="row"><span>Naming principal</span><span>Contrato multianual estadio o co-naming con marca regional/nacional</span><strong>1,20 M€</strong></div>
-          <div class="row"><span>LED (pantallas digitales) ring, sol LED (pantalla digital de suelo) y pantallas</span><span>Inventario digital LED (pantallas digitales): presencia 360°, replay, entrada de jugadores y tiempos muertos</span><strong>1,10 M€</strong></div>
+          <div class="row"><span>LED (pantallas digitales) ring, sol LED (pantalla digital de suelo) y pantallas</span><span>Inventario digital LED (pantallas digitales): presencia 360°, replay, entrada de jugadores y tiempos muertos. Benchmark ASB/Nielsen: hasta 1,2 M€ adicionales/año, a validar para MHB.</span><strong>1,10 M€</strong></div>
           <div class="row"><span>Eventos externos</span><span>45 fechas: conciertos medianos, e-sport, galas, deporte amateur y convenciones</span><strong>1,40 M€</strong></div>
           <div class="row"><span>MHB Events (brazo de eventos del club) B2B (relaciones empresa a empresa)</span><span>MHB Events (brazo de eventos del club) para B2B (relaciones empresa a empresa): seminarios, lanzamientos de producto, team building y comidas empresariales</span><strong>1,00 M€</strong></div>
           <div class="row"><span>Food, beverage, retail</span><span>Margen neto sobre restauración, merchandising, tienda, días de partido y eventos</span><strong>0,90 M€</strong></div>
@@ -545,15 +736,15 @@
 
       <section class="section">
         <div class="section-head">
-          <p class="eyebrow">Validación financiera</p>
-          <h2>Convertir la visión en un modelo defendible.</h2>
+          <p class="eyebrow">Validation financière · Validación financiera</p>
+          <h2>Transformer la vision en modèle défendable.</h2>
           <p>
             Para alcalde, MHB (Montpellier Handball) e inversores, la cifra final importa menos que la trazabilidad:
             cada ingreso debe poder explicarse por volumen, precio, margen y tasa de venta.
           </p>
         </div>
         <div class="table" role="table" aria-label="Drivers financieros a validar">
-          <div class="row head"><span>Driver</span><span>Fórmula de validación</span><span>Uso</span></div>
+          <div class="row head"><span>Driver</span><span>Formule de validation</span><span>Utilité</span></div>
           <div class="row"><span>Matchday</span><span>Asistencias pagadas x ticket medio neto x partidos, separando abonos de entradas partido a partido</span><strong>Ingresos club</strong></div>
           <div class="row"><span>Hospitalidad</span><span>Palcos x precio anual + asientos business x precio anual + VIP (experiencias premium) one-shot x partidos</span><strong>Ingresos premium</strong></div>
           <div class="row"><span>Eventos</span><span>Número de fechas x margen neto medio por evento, con cartas de intención antes del go/no-go</span><strong>Ingresos venue</strong></div>
@@ -564,8 +755,8 @@
 
       <section class="section" id="gastos">
         <div class="section-head">
-          <p class="eyebrow">Gastos fijos</p>
-          <h2>El estadio necesita una empresa operadora, no solo mantenimiento.</h2>
+          <p class="eyebrow">Coûts fixes · Gastos fijos</p>
+          <h2>L’arena a besoin d’une société d’exploitation, pas seulement de maintenance.</h2>
           <p>
             Para que la arena funcione, necesita equipo estable, contratos técnicos, seguridad, energía, ventas,
             producción de eventos y control financiero.
@@ -583,7 +774,7 @@
         </div>
 
         <div class="table" role="table" aria-label="Gastos fijos no salariales" style="margin-top: 1rem">
-          <div class="row head"><span>Gasto fijo</span><span>Qué cubre</span><span>Coste anual</span></div>
+          <div class="row head"><span>Coût fixe</span><span>Ce que cela couvre</span><span>Coût annuel</span></div>
           <div class="row"><span>Energía, agua, climatización</span><span>Electricidad, HVAC (calefacción, ventilación y aire acondicionado), agua y picos de evento, compensado parcialmente por solar</span><strong>700 k€</strong></div>
           <div class="row"><span>Mantenimiento técnico</span><span>Ascensores, HVAC (calefacción, ventilación y aire acondicionado), LED (pantallas digitales), sonido, pantallas, incendios y superficies deportivas</span><strong>900 k€</strong></div>
           <div class="row"><span>Seguros y compliance</span><span>RC (responsabilidad civil), multirriesgo, seguridad público, controles técnicos y certificaciones</span><strong>590 k€</strong></div>
@@ -599,8 +790,8 @@
 
       <section class="section">
         <div class="section-head">
-          <p class="eyebrow">Escenarios</p>
-          <h2>Mostrar prudencia, no solo optimismo.</h2>
+          <p class="eyebrow">Scénarios · Escenarios</p>
+          <h2>Montrer de la prudence, pas seulement de l’optimisme.</h2>
         </div>
         <div class="scenario-grid">
           <article class="scenario"><span>Conservador</span><strong>1,1 M€ EBITDA (beneficio operativo)</strong><p>11,0 M€ ingresos · 9,9 M€ OPEX (gastos operativos). Menos eventos, naming moderado, ocupación media de 72%.</p></article>
@@ -609,10 +800,33 @@
         </div>
       </section>
 
+      <section class="section" id="eventos">
+        <div class="section-head">
+          <p class="eyebrow">Plan événementiel · Plano de eventos</p>
+          <h2>L’arena doit avoir son propre calendrier, pas dépendre uniquement de l’équipe professionnelle.</h2>
+          <p>
+            La credibilidad del proyecto mejora si mostramos una programación anual: deporte profesional,
+            deporte amateur, empresas, cultura, educación y días ciudadanos. La MHB Sphere se vende como
+            una arena mediana, flexible y complementaria a la Sud de France Arena.
+          </p>
+        </div>
+        <div class="table" role="table" aria-label="Calendario anual de eventos posibles">
+          <div class="row head"><span>Type d’événement</span><span>Usage possible</span><span>Dates/an</span></div>
+          <div class="row"><span>Partidos MHB (Montpellier Handball)</span><span>Liqui Moly Starligue, competición europea, Coupe de France, amistosos premium y eventos de lanzamiento de temporada</span><strong>25-35</strong></div>
+          <div class="row"><span>Eventos B2B (relaciones empresa a empresa)</span><span>Seminarios, congresos medianos, lanzamientos de producto, cenas de partners, afterworks y club entreprises</span><strong>35-50</strong></div>
+          <div class="row"><span>Deporte regional</span><span>Finales jóvenes, torneos de handball amateur, deporte adaptado, futsal, volley, basket 3x3, finales escolares</span><strong>15-25</strong></div>
+          <div class="row"><span>Cultura y espectáculos medianos</span><span>Conciertos indoor de formato medio, humor, galas, shows familiares, captaciones audiovisuales</span><strong>10-18</strong></div>
+          <div class="row"><span>Esport y innovation days</span><span>Competiciones esport, démonstrations tech, salon sport-santé, journée startups, innovation régionale</span><strong>6-10</strong></div>
+          <div class="row"><span>Días públicos y sociales</span><span>Escuelas, barrios prioritarios, asociaciones, deporte femenino, visitas del MHB Museum y actividades municipales</span><strong>30-50</strong></div>
+          <div class="row total"><span>Objetivo de utilización</span><span>120-180 días activables entre eventos, montaje, visitas, B2B y usos ciudadanos</span><strong>120+</strong></div>
+        </div>
+        <p class="callout">Français : la salle doit être positionnée comme une arena moyenne et flexible, complémentaire de la Sud de France Arena, avec un calendrier annuel public, sportif et économique.</p>
+      </section>
+
       <section class="section" id="impacto">
         <div class="section-head">
-          <p class="eyebrow">Impacto territorial</p>
-          <h2>La ciudad no financia solo un estadio: invierte en un equipamiento metropolitano.</h2>
+          <p class="eyebrow">Impact territorial · Impacto territorial</p>
+          <h2>La collectivité ne finance pas seulement une salle : elle investit dans un équipement métropolitain.</h2>
           <p>
             El argumento público debe ser claro: propiedad y control público, explotación profesional, usos sociales
             garantizados y retorno medible para Montpellier y la región Occitanie.
@@ -628,21 +842,27 @@
 
       <section class="section" id="financiacion">
         <div class="section-head">
-          <p class="eyebrow">Financiación sugerida</p>
-          <h2>Una estructura mixta que reparte riesgo y alinea intereses.</h2>
+          <p class="eyebrow">Financement proposé · Financiación sugerida</p>
+          <h2>Une structure avec 50% Métropole, puis Région Occitanie et privés.</h2>
+          <p>
+            Point clé pour la présentation : Montpellier Méditerranée Métropole devient le pilier principal du projet.
+            Le reste du financement doit être sécurisé par la Région Occitanie et par des partenaires privés.
+          </p>
         </div>
         <div class="grid two">
-          <article class="card"><span>Ciudad de Montpellier</span><h3>22 M€</h3><p>Propiedad pública, impacto urbano, deporte para todos, equipamiento municipal y legado territorial.</p></article>
-          <article class="card"><span>Región Occitanie</span><h3>12 M€</h3><p>Innovación, turismo, empleo local, formación, eventos regionales y transición energética.</p></article>
-          <article class="card"><span>Empresas privadas</span><h3>20 M€</h3><p>Naming, palcos fundadores, derechos comerciales, sponsors tecnológicos, restauración y deuda privada.</p></article>
-          <article class="card"><span>Total base</span><h3>54 M€</h3><p>Presupuesto inicial a refinar en fase 1 con arquitectos, ingeniería, operador y precomercialización.</p></article>
+          <article class="card"><span>Montpellier Méditerranée Métropole · 50%</span><h3>27 M€</h3><p>Pilier public principal : propriété publique, impact urbain, sport pour tous, usages sociaux, tourisme, emploi local et transition énergétique.</p></article>
+          <article class="card"><span>Région Occitanie</span><h3>10 M€</h3><p>Contribution territoriale complémentaire : innovation sportive, formation, attractivité régionale, événements et transition énergétique.</p></article>
+          <article class="card"><span>Partenaires privés</span><h3>17 M€</h3><p>Entreprises privées, naming, loges fondatrices, droits commerciaux, sponsors technologiques, restauration, dette privée et prévente B2B.</p></article>
+          <article class="card"><span>Condition de crédibilité</span><h3>Précommercialiser avant de construire</h3><p>Lettres d’intention pour naming, loges, hospitalités, événements B2B et opérateurs de restauration avant le go / no-go.</p></article>
+          <article class="card"><span>Total base</span><h3>54 M€</h3><p>Budget initial à affiner en phase 1 avec architectes, ingénierie, quantity surveyor, opérateur et validation publique-privée.</p></article>
         </div>
+        <p class="callout">Français : structure proposée avec 27 M€ portés par Montpellier Méditerranée Métropole, puis 10 M€ Région Occitanie et 17 M€ privés sécurisés par naming, hospitalités, loges, droits commerciaux et partenaires.</p>
       </section>
 
       <section class="section">
         <div class="section-head">
-          <p class="eyebrow">Gobernanza</p>
-          <h2>Roles necesarios para crear, vender y mantener la MHB Sphere.</h2>
+          <p class="eyebrow">Gouvernance · Gobernanza</p>
+          <h2>Les rôles nécessaires pour créer, vendre et exploiter la MHB Sphere.</h2>
         </div>
         <div class="grid">
           <article class="card"><span>Presidente del proyecto</span><h3>Confianza institucional</h3><p>Relación política, visión, alcalde, región, MHB (Montpellier Handball) e inversores.</p></article>
@@ -654,8 +874,8 @@
 
       <section class="section" id="decision">
         <div class="section-head">
-          <p class="eyebrow">Decisión a pedir</p>
-          <h2>Proponer una fase 1 profesional de 120 días.</h2>
+          <p class="eyebrow">Décision à demander · Decisión a pedir</p>
+          <h2>Proposer une phase 1 professionnelle de 120 jours.</h2>
           <p>
             La reunión no debe pedir “aprobar todo”. Debe pedir autorización para factibilidad, precomercialización
             y encuadre público-privado.

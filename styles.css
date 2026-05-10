@@ -106,10 +106,13 @@ a {
 
 .nav-links {
   display: flex;
-  gap: clamp(0.8rem, 2vw, 2rem);
+  flex: 1;
+  justify-content: center;
+  gap: clamp(0.6rem, 1.4vw, 1.35rem);
   color: rgba(247, 251, 255, 0.72);
-  font-size: 0.92rem;
-  font-weight: 600;
+  font-size: 0.84rem;
+  font-weight: 800;
+  white-space: nowrap;
 }
 
 .nav-links a:hover {
@@ -273,6 +276,28 @@ h1 {
   flex-wrap: wrap;
   gap: 0.9rem;
   margin-top: 1.35rem;
+}
+
+.hero-dossier-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.hero-dossier-links a {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: rgba(2, 7, 17, 0.5);
+  color: rgba(247, 251, 255, 0.8);
+  font-size: 0.8rem;
+  font-weight: 900;
+  backdrop-filter: blur(14px);
 }
 
 .button {
@@ -452,6 +477,23 @@ h1 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+.three-cards {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 2.5rem;
+}
+
+.business-cards {
+  margin-top: 2.5rem;
+}
+
+.compact-kpis {
+  margin-top: 2.4rem;
+}
+
+.revenue-grid-detailed .revenue-pill {
+  min-height: 88px;
+}
+
 .five-cards {
   grid-template-columns: repeat(5, minmax(0, 1fr));
   margin-top: 2.5rem;
@@ -565,8 +607,99 @@ h1 {
   padding: 1rem 1.15rem;
 }
 
+.event-showcase {
+  padding-top: clamp(4rem, 8vw, 7rem);
+}
+
+.event-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+
+.event-card {
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.028)),
+    rgba(4, 13, 26, 0.72);
+  box-shadow: 0 22px 70px rgba(0, 0, 0, 0.26);
+}
+
+.event-card img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.event-card div {
+  padding: 1.25rem;
+}
+
+.event-card span {
+  color: var(--ice);
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.event-card h3 {
+  margin: 0.7rem 0 0;
+  font-size: 1.22rem;
+  line-height: 1.18;
+  letter-spacing: -0.04em;
+}
+
+.event-card p {
+  margin-bottom: 0;
+  font-size: 0.92rem;
+  line-height: 1.62;
+}
+
 .led-differentiator .glass-card {
   min-height: 240px;
+}
+
+.supplier-proof {
+  margin-top: 1rem;
+  padding: clamp(1.4rem, 3vw, 2rem);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-xl);
+  background:
+    linear-gradient(145deg, rgba(99, 230, 190, 0.12), rgba(29, 125, 255, 0.11)),
+    rgba(4, 13, 26, 0.74);
+  box-shadow: var(--shadow);
+}
+
+.supplier-proof h3 {
+  margin: 0;
+  font-size: clamp(1.45rem, 3vw, 2.4rem);
+  line-height: 1;
+  letter-spacing: -0.055em;
+}
+
+.supplier-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 1rem;
+}
+
+.supplier-links a {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--ink);
+  font-size: 0.84rem;
+  font-weight: 900;
 }
 
 .museum-section {
@@ -664,7 +797,7 @@ h1 {
 
 .dossier-card {
   display: flex;
-  min-height: 360px;
+  min-height: 260px;
   flex-direction: column;
   align-items: flex-start;
   padding: 1.35rem;
@@ -980,12 +1113,14 @@ h1 {
   100% { opacity: 0; transform: translate(-50%, 14px); }
 }
 
-@media (max-width: 900px) {
-  /* Mobile fallback: static hero image instead of scroll-scrub video for speed and stability. */
+@media (max-width: 1100px) {
   .nav-links {
     display: none;
   }
+}
 
+@media (max-width: 900px) {
+  /* Mobile fallback: static hero image instead of scroll-scrub video for speed and stability. */
   .hero {
     min-height: 100vh;
   }
@@ -1041,11 +1176,13 @@ h1 {
   }
 
   .four-cards,
+  .three-cards,
   .civic-grid,
   .museum-grid,
   .five-cards,
   .revenue-grid,
   .use-list,
+  .event-grid,
   .dossier-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1094,11 +1231,13 @@ h1 {
   .intro-strip,
   .metrics,
   .four-cards,
+  .three-cards,
   .civic-grid,
   .museum-grid,
   .five-cards,
   .revenue-grid,
   .use-list,
+  .event-grid,
   .dossier-grid {
     grid-template-columns: 1fr;
   }
@@ -1120,6 +1259,14 @@ h1 {
   }
 
   .button {
+    width: 100%;
+  }
+
+  .hero-dossier-links a {
+    width: 100%;
+  }
+
+  .supplier-links a {
     width: 100%;
   }
 }
