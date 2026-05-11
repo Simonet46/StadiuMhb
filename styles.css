@@ -1013,6 +1013,7 @@ h1 {
 }
 
 .feature-image img,
+.feature-image video,
 .future-media img {
   width: 100%;
   min-height: 560px;
@@ -1289,6 +1290,7 @@ h1 {
   }
 
   .feature-image img,
+  .feature-image video,
   .future-media img,
   .premium-card img,
   .premium-card video {
